@@ -270,6 +270,9 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const worker=fs.readFileSync('worker.js','utf8');
  const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'hi-worker-')),'worker.mjs');fs.writeFileSync(tmp,worker);t.after(()=>fs.rmSync(path.dirname(tmp),{recursive:true,force:true}));
  const mod=await import(tmp),hit=async u=>mod.default.fetch(new Request(u),{}, {});
+ const live=await (await hit('https://patronage.humanityinfrastructure.com/')).text();
+ assert.equal(live.split('href="https://buy.stripe.com/6oU3cv1kYaIQ823f7QgYU00"').length-1,4);
+ assert.doesNotMatch(live,/__PATRON_CHECKOUT__|buy\.stripe\.com\/test_/);
  const demoLink='https://buy.stripe.com/test_demo';
  const pageWith=async link=>(await mod.default.fetch(new Request('https://example.com/patrons'),{PATRON_TEST_CHECKOUT:link},{})).text();
  const preview=await pageWith(demoLink);
@@ -303,9 +306,6 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  }
  const html=fs.readFileSync('patrons/index.html','utf8');
  assert.match(html,/<input type="checkbox" name="notify" \/>/,'email opt-in is unticked by default');
- const app=fs.readFileSync('patrons/app.js','utf8');
- assert.match(app,/stripe: \{ seed: null, supporter: null, patron: null, custom: null \}/,'payments stay placeholders until links are approved');
- assert.match(app,/patreon: null/);
  const catalog=JSON.parse(fs.readFileSync('patrons/catalog.json','utf8')),ids=new Set(catalog.entries.map(e=>e.id));
  assert.equal(ids.size,catalog.entries.length,'catalog ids are unique');
  for(const list of catalog.lists)for(const id of list.items)assert.ok(ids.has(id),list.id+' -> '+id);
