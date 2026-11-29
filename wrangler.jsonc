@@ -21,6 +21,9 @@
   "env": {
     "preview": {
       "name": "humanity-infrastructure-signups-preview",
+      "vars": {
+        "PATRON_TEST_CHECKOUT": "https://buy.stripe.com/test_6oU3cv1kYaIQ823f7QgYU00"
+      },
       "workers_dev": true,
       "d1_databases": [
         {

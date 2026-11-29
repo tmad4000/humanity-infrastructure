@@ -270,6 +270,13 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const worker=fs.readFileSync('worker.js','utf8');
  const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'hi-worker-')),'worker.mjs');fs.writeFileSync(tmp,worker);t.after(()=>fs.rmSync(path.dirname(tmp),{recursive:true,force:true}));
  const mod=await import(tmp),hit=async u=>mod.default.fetch(new Request(u),{}, {});
+ const demoLink='https://buy.stripe.com/test_demo';
+ const pageWith=async link=>(await mod.default.fetch(new Request('https://example.com/patrons'),{PATRON_TEST_CHECKOUT:link},{})).text();
+ const preview=await pageWith(demoLink);
+ assert.equal(preview.split('href="'+demoLink+'"').length-1,4);
+ assert.match(preview,/Use test payment details only/);
+ assert.match(preview,/data-join="seed"/);
+ for(const link of [undefined,'https://example.com/test_demo','https://buy.stripe.com/liveDemo']) assert.doesNotMatch(await pageWith(link),/Use test payment details only/);
  const type=r=>r.headers.get('Content-Type');
  for(const [u,expected] of [
   ['https://patronage.humanityinfrastructure.com/','text/html'],['https://patronage.humanityinfrastructure.com/beyond','text/html'],
