@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Patrons of the Commons · Humanity Infrastructure</title>
-<meta name="description" content="One small monthly subscription for the open software you use, shared across projects by usage, adjustable by you, with every dollar published." />
+<meta name="description" content="Subscribe to software in the Ideaflow ecosystem for $10 a month. Explore the proposed model for funding open projects." />
 <meta property="og:title" content="Patrons of the Commons · Humanity Infrastructure" />
-<meta property="og:description" content="One small monthly subscription for the open software you use. Shared by usage, adjustable by you, every dollar published." />
+<meta property="og:description" content="One $10 monthly software subscription for the Ideaflow ecosystem." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Humanity Infrastructure" />
 <meta property="og:url" content="https://patronage.humanityinfrastructure.com/" />
@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="preview-bar" role="note">
-  <div class="wrap"><strong>Early days.</strong> Payments are not open yet. The buttons save your place: no charge, and no email is sent.</div>
+  <div class="wrap"><strong>Patron subscriptions are open.</strong> $10 USD per month, billed by Ideaflow through Stripe.</div>
 </div>
 
 <header class="site-header">
@@ -38,7 +38,7 @@
     </nav>
     <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button">Theme</button>
-      <button class="btn primary small" type="button" data-join="patron">Become a patron</button>
+      <a class="btn primary small" data-patron-checkout href="__PATRON_CHECKOUT__">Become a patron</a>
     </div>
   </div>
 </header>
@@ -51,13 +51,13 @@
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Patrons of the Commons</p>
-      <h1>One small subscription for the open software you use.</h1>
-      <p class="lede">$10 a month, shared across open projects by how much they are used. Move the split if a project matters more to you than the numbers show. Every dollar is published.</p>
+      <h1>One subscription for the software in the Ideaflow ecosystem.</h1>
+      <p class="lede">Subscribe to the Ideaflow ecosystem for $10 a month. Below, you can try a proposed way to share future funding across open projects.</p>
       <div class="cta-row">
-        <button class="btn primary" type="button" data-join="patron">Become a patron · $10/mo</button>
-        <button class="btn ghost" type="button" data-join="seed">Start at $1/mo</button>
+        <a class="btn primary" data-patron-checkout href="__PATRON_CHECKOUT__">Become a patron · $10/mo</a>
+        <button class="btn ghost" type="button" data-join="seed">Join the $1 waitlist</button>
       </div>
-      <p class="fineprint">Payments are not open yet. Until then this saves your email and level privately. <a href="#privacy">What we store</a>.</p>
+      <p class="fineprint">The Patron subscription renews monthly. The other tiers are interest lists. For cancellation or billing help, email <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a>. <a href="#privacy">What we store</a>.</p>
     </div>
     <aside class="hero-card" aria-label="What is in the catalog today">
       <dl class="stats">
@@ -75,7 +75,7 @@
     <div class="section-head">
       <p class="kicker">Choose a level</p>
       <h2 id="tiers-h">Patronage for software is cool.</h2>
-      <p>Open source is a feature: you can read it, change it and make it your own. One patron fee covers all the free software you use, and a dollar a month is enough to start.</p>
+      <p>Open source is a feature: you can read it, change it and make it your own. The $10 Patron tier is available today. Register interest in the other levels below.</p>
     </div>
     <div class="tiers">
       <article class="tier">
@@ -83,29 +83,29 @@
         <p class="price"><span class="amt">$1</span><span class="per">/ month</span></p>
         <p class="tier-line">The cheapest way to say that patronage for software is normal.</p>
         <ul><li>Your own split across projects</li><li>Patron badge</li><li>Billed yearly ($12), so card fees stay small</li></ul>
-        <button class="btn ghost block" type="button" data-join="seed">Start at $1</button>
+        <button class="btn ghost block" type="button" data-join="seed">Join the $1 waitlist</button>
       </article>
       <article class="tier">
         <h3>Supporter</h3>
         <p class="price"><span class="amt">$3</span><span class="per">/ month</span></p>
         <p class="tier-line">A coffee a month for the tools you open every day.</p>
         <ul><li>Your own split across projects</li><li>Patron badge</li><li>Monthly or yearly</li></ul>
-        <button class="btn ghost block" type="button" data-join="supporter">Start at $3</button>
+        <button class="btn ghost block" type="button" data-join="supporter">Join the $3 waitlist</button>
       </article>
       <article class="tier featured">
         <p class="tag">The standard</p>
         <h3>Patron of the Commons</h3>
         <p class="price"><span class="amt">$10</span><span class="per">/ month</span></p>
-        <p class="tier-line">One flat amount for all the free software you use, however much you use it.</p>
-        <ul><li>Your own split across projects</li><li>Patron badge</li><li>Invitations to patron events</li></ul>
-        <button class="btn primary block" type="button" data-join="patron">Become a patron</button>
+        <p class="tier-line">One monthly software subscription, billed by Ideaflow.</p>
+        <ul><li>$10 USD billed monthly</li><li>One subscription across the Ideaflow ecosystem</li></ul>
+        <a class="btn primary block" data-patron-checkout href="__PATRON_CHECKOUT__">Become a patron</a>
       </article>
       <article class="tier">
         <h3>Your amount</h3>
         <p class="price"><span class="amt">$?</span><span class="per">/ month</span></p>
         <p class="tier-line">Give more, or give on behalf of a team or a fund.</p>
         <ul><li>Everything in Patron</li><li>Talk to us about grants and matching</li></ul>
-        <button class="btn ghost block" type="button" data-join="custom">Choose an amount</button>
+        <button class="btn ghost block" type="button" data-join="custom">Register interest</button>
       </article>
     </div>
     <p class="fineprint center">Also planned for the first months: a Patreon mirror for people who already give there. <span class="pending-chip">Patreon link pending</span></p>
@@ -144,11 +144,11 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">How it works</p>
-      <h2 id="how-h">A subscription that follows use</h2>
+      <h2 id="how-h">How the proposed funding model would work</h2>
     </div>
     <ol class="steps">
-      <li><span class="step-n" aria-hidden="true">1</span><h3>You pay one flat amount</h3><p>One subscription covers every project in the catalog. You do not pay per app or per seat.</p></li>
-      <li><span class="step-n" aria-hidden="true">2</span><h3>It is shared by usage</h3><p>By default the money is divided by how much each project is actually used, from aggregate counts. Nothing is tracked per patron.</p></li>
+      <li><span class="step-n" aria-hidden="true">1</span><h3>You pay one flat amount</h3><p>In the proposed model, patrons could fund participating open projects through one subscription. Today’s software subscription is paid to Ideaflow.</p></li>
+      <li><span class="step-n" aria-hidden="true">2</span><h3>It is shared by usage</h3><p>In the proposed model, money would be divided by how much each project is actually used, from aggregate counts. Nothing is tracked per patron.</p></li>
       <li><span class="step-n" aria-hidden="true">3</span><h3>You can overrule the numbers</h3><p>If one project matters more to you than its usage shows, move more of your own share to it. Your split, your call.</p></li>
       <li><span class="step-n" aria-hidden="true">4</span><h3>Everything is published</h3><p>Each month we publish what came in, what the card processor took, and what went to each project.</p></li>
     </ol>
@@ -163,7 +163,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Your split</p>
-      <h2 id="split-h">See where your money would go</h2>
+      <h2 id="split-h">Explore an example project split</h2>
       <p>Drag a slider to give a project more or less weight. The rest rebalances.</p>
     </div>
 
@@ -199,9 +199,9 @@
 <section id="fund" class="alt" aria-labelledby="fund-h">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Or choose yourself</p>
-      <h2 id="fund-h">Fund any project, at the amount you set</h2>
-      <p>Skip the usage default. Pick the projects you care about and put a monthly amount beside each. The total is your subscription.</p>
+      <p class="kicker">Allocation preview</p>
+      <h2 id="fund-h">Choose projects for a proposed split</h2>
+      <p>Preview a split by picking projects and assigning each a monthly amount. Saving it records your preferences for a future funding program.</p>
     </div>
     <div class="split-card">
       <form id="pick-form" class="pick-form">
@@ -220,7 +220,7 @@
         <button class="btn primary" type="button" id="pick-save" disabled>Save this split</button>
         <button class="btn ghost" type="button" id="pick-clear">Clear</button>
       </p>
-      <p class="fineprint">Payments are not open, so this records what you would give. Your picks are kept in this browser until you save; saving stores them privately with your email.</p>
+      <p class="fineprint">This preview records your preferences only. Your selections do not change your Stripe subscription or direct a payout. Your picks are kept in this browser until you save; saving stores them privately with your email.</p>
     </div>
   </div>
 </section>
@@ -229,12 +229,12 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Transparency</p>
-      <h2 id="ledger-h">A public ledger, every month</h2>
+      <h2 id="ledger-h">Preview of the monthly project ledger</h2>
       <p>Totals are public. People are not. The ledger is published as a page and as a file anyone can check.</p>
     </div>
     <div class="ledger-grid">
       <div class="table-card">
-        <div class="example-banner"><strong>Example month.</strong> Invented figures that show the format, with every patron charged monthly. No money has been collected.</div>
+        <div class="example-banner"><strong>Example month.</strong> Invented figures that show the format, with every patron charged monthly. These are illustrative figures.</div>
         <table>
           <caption class="sr-only">Example monthly ledger</caption>
           <thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
@@ -279,7 +279,7 @@
 <section id="perks" aria-labelledby="perks-h">
   <div class="wrap perks-grid">
     <div>
-      <p class="kicker">What patrons get</p>
+      <p class="kicker">Planned patron benefits</p>
       <h2 id="perks-h">A badge, an invitation, and a say</h2>
       <ul class="perks">
         <li><h3>A patron badge</h3><p>For your profile, your site or your README. It says you pay for the commons you use.</p></li>
@@ -445,7 +445,7 @@
     </ol>
     <div class="rule-card">
       <h3>Where this stands today</h3>
-      <p>No money is moving yet and payout terms are not written. If you maintain something that belongs here, <a href="#nominate">nominate it</a> and leave your email; we will write to you before anything is offered in your project's name.</p>
+      <p>Project payouts are proposed, and payout terms are still being developed. If you maintain something that belongs here, <a href="#nominate">nominate it</a> and leave your email; we will write to you before anything is offered in your project's name.</p>
     </div>
   </div>
 </section>
@@ -461,7 +461,7 @@
       <li>
         <p class="arc-when">Now</p>
         <h3>Patrons</h3>
-        <p>Individuals choosing a small flat amount, starting at $1. Today you can save your place; payments open next. The goal of the first year is to show that the split is fair and the ledger is honest.</p>
+        <p>Individuals can subscribe to the Ideaflow ecosystem for $10 per month today. The goal of the first year is to show that the split is fair and the ledger is honest.</p>
       </li>
       <li>
         <p class="arc-when">Next</p>
@@ -499,7 +499,7 @@
       </details>
       <details>
         <summary>Who holds the money?</summary>
-        <p>Not decided. At the start it would be received by Ideaflow, the company that maintains this site, and paid out in full after card fees. The plan is to move it to a nonprofit or fiscal sponsor.</p>
+        <p>IdeaFlow, Inc. receives today’s software subscription payments. The project split and public ledger illustrate a future funding program.</p>
       </details>
       <details>
         <summary>Have the listed projects agreed?</summary>
@@ -511,7 +511,7 @@
       </details>
       <details>
         <summary>Can I pay today?</summary>
-        <p>No. Nothing can be charged from this page yet. Leaving your email tells us which level you would choose. We do not send anything now.</p>
+        <p>Yes. Choose Become a patron to subscribe for $10 USD per month through Stripe. The other levels save interest only.</p>
       </details>
       <details>
         <summary>What about Patreon?</summary>
@@ -524,10 +524,10 @@
 <section class="closing">
   <div class="wrap narrow center">
     <h2>Make paying for free software normal.</h2>
-    <p>Tell us which level you would choose. It takes ten seconds and costs nothing.</p>
+    <p>Subscribe for $10 USD per month or join the interest list for a future tier.</p>
     <div class="cta-row center">
-      <button class="btn primary" type="button" data-join="patron">Become a patron · $10/mo</button>
-      <button class="btn ghost" type="button" data-join="seed">Start at $1/mo</button>
+      <a class="btn primary" data-patron-checkout href="__PATRON_CHECKOUT__">Become a patron · $10/mo</a>
+      <button class="btn ghost" type="button" data-join="seed">Join the $1 waitlist</button>
     </div>
   </div>
 </section>
@@ -536,7 +536,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons. Payments are not open yet. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
@@ -548,12 +548,11 @@
       <button type="button" class="dlg-close" id="join-close" aria-label="Close">×</button>
     </div>
     <p class="dlg-summary" id="join-summary" hidden></p>
-    <p class="dlg-note">Payments are not open yet. This saves your email and the level you would choose. Nothing is charged and no email is sent now.</p>
+    <p class="dlg-note">This interest form saves your email and the level you would choose. Nothing is charged and no email is sent now.</p>
     <fieldset class="tier-pick">
       <legend>Level</legend>
-      <label><input type="radio" name="tier" value="seed" /><span><b>$1</b> Seed</span></label>
+      <label><input type="radio" name="tier" value="seed" checked /><span><b>$1</b> Seed</span></label>
       <label><input type="radio" name="tier" value="supporter" /><span><b>$3</b> Supporter</span></label>
-      <label><input type="radio" name="tier" value="patron" checked /><span><b>$10</b> Patron</span></label>
       <label><input type="radio" name="tier" value="custom" /><span><b>Other</b> amount</span></label>
     </fieldset>
     <div class="field" id="amount-field" hidden>

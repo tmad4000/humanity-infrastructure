@@ -1,16 +1,6 @@
 (function () {
   'use strict';
 
-  // ---------------------------------------------------------------------------
-  // PAYMENT PLACEHOLDERS. Nothing here is live. When Jacob creates the Stripe
-  // Payment Links (or Checkout prices) and the Patreon page, paste the URLs here.
-  // While a tier's link is null, its button opens the interest form instead.
-  // ---------------------------------------------------------------------------
-  var PAYMENTS = {
-    stripe: { seed: null, supporter: null, patron: null, custom: null }, // e.g. 'https://buy.stripe.com/…'
-    patreon: null,                                                      // e.g. 'https://www.patreon.com/…'
-    interestEndpoint: '/api/patron-interest'
-  };
   var TIERS = { seed: { usd: 1, name: 'Seed' }, supporter: { usd: 3, name: 'Supporter' }, patron: { usd: 10, name: 'Patron' }, custom: { usd: null, name: 'your amount' } };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -37,7 +27,10 @@
   function currentTier() { var c = $('input[name="tier"]:checked', form); return c ? c.value : 'patron'; }
   function syncAmount() { amountField.hidden = currentTier() !== 'custom'; }
   function openJoin(tier, from, extra) {
-    if (!extra && PAYMENTS.stripe[tier]) { window.location.href = PAYMENTS.stripe[tier]; return; }
+    if (!extra && tier === 'patron') {
+      window.location.assign($('.btn[data-patron-checkout]').href);
+      return;
+    }
     opener = from || null; pending = extra || null;
     var note = $('#join-summary'); note.hidden = !pending; note.textContent = pending ? pending.summary : '';
     amountInput.readOnly = !!pending; if (pending) amountInput.value = pending.amount;
@@ -80,7 +73,7 @@
       body.amount = a;
     }
     var btn = $('#join-submit'); btn.disabled = true; btn.textContent = 'Saving…';
-    fetch(PAYMENTS.interestEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    fetch('/api/patron-interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, code: j.error, status: r.status }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status === 429 ? 'slow_down' : 'failed');

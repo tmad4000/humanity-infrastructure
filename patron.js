@@ -71,13 +71,16 @@ function patronRedirect(location, cookies = []) {
   return new Response(null, { status: 302, headers });
 }
 
-function patronPageHtml(env) {
+function patronPageHtml(env, hostname) {
+  const production = ['patronage.humanityinfrastructure.com', 'humanityinfrastructure.com'].includes(hostname);
+  if (production) return PATRONS_HTML.replaceAll('__PATRON_CHECKOUT__', 'https://buy.stripe.com/6oU3cv1kYaIQ823f7QgYU00');
   const link = env?.PATRON_TEST_CHECKOUT;
-  if (!link || !/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(link)) return PATRONS_HTML;
-  return PATRONS_HTML
-    .replace('<strong>Early days.</strong>', '<strong>Test checkout.</strong> The $10 Patron button opens a Stripe sandbox. Use test payment details only.')
-    .replace(/<button class="([^"]+)" type="button" data-join="patron">([^<]+)<\/button>/g,
-      (_, classes, label) => `<a class="${classes}" href="${link}">${label}</a>`);
+  if (!link || !/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(link)) {
+    return PATRONS_HTML.replaceAll('data-patron-checkout href="__PATRON_CHECKOUT__"', 'data-patron-checkout href="https://patronage.humanityinfrastructure.com/#tiers"');
+  }
+  return PATRONS_HTML.replaceAll('__PATRON_CHECKOUT__', link)
+    .replace('<strong>Patron subscriptions are open.</strong> $10 USD per month, billed by Ideaflow through Stripe.',
+      '<strong>Test checkout.</strong> Use test payment details only.');
 }
 
 async function handlePatron(request, env, ctx) {

@@ -1,6 +1,6 @@
 # Patrons page operations
 
-`https://patronage.humanityinfrastructure.com/` (also served at `/patrons` on the main domain) is the Patrons of the Commons page: one small subscription for open software, shared by usage, adjustable by each patron, with a public ledger. **Payments are not live.** The buttons save interest only.
+`https://patronage.humanityinfrastructure.com/` (also served at `/patrons` on the main domain) offers the $10 USD monthly Patrons of the Commons software subscription billed by IdeaFlow, Inc. Stripe hosts checkout. Other tiers save interest. The project split and payout ledger are previews.
 
 ## Files
 
@@ -54,9 +54,9 @@ To turn it on, an OAuth client must be registered on id.ideaflow.app (it has no 
 
 `/concepts/localvocal` on the patronage host (`/patrons/concepts/localvocal` on the main domain) is an unlisted concept preview made for a conversation with LocalVocal's makers: what the app could look like if it were free and funded by patrons. It is `noindex` in both the response header and the page, is served `no-store`, and must not be linked from the patron page, the catalog or the main site (a test enforces this). It carries a banner saying it is not an offer, a price change or an endorsement. Product facts on it come only from localvocal.ai as read on 25 Nov 2026; every number is an illustration and every bracketed sentence is a placeholder. Source: `patrons/concept-localvocal.html` and `patrons/concept.js`. To withdraw it, remove the route in `scripts/build.py` and redeploy.
 
-## Turning payments on (needs Jacob)
+## Subscription checkout
 
-`PAYMENTS` at the top of `patrons/app.js` holds `null` Stripe Payment Link slots per level and a `null` Patreon URL. A level with a link sends the button to Stripe; a level without one opens the interest form. `tests/patron.test.cjs` asserts the slots are `null`, so enabling payments is a deliberate, reviewed change. Emailing the people who saved a place needs Jacob's approval of the exact text first.
+The standard Patron links are rendered by `patronPageHtml` in `patron.js`. The two production domains use the live Stripe Payment Link. Preview uses `PATRON_TEST_CHECKOUT`. Purchases and cancellation requests are managed in the Ideaflow Stripe account. The D1 interest list contains no payment status. Emailing the people who saved a place needs Jacob's approval of the exact text first.
 
 ## Subdomain
 
