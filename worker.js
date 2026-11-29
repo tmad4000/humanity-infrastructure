@@ -283,6 +283,15 @@ function patronRedirect(location, cookies = []) {
   return new Response(null, { status: 302, headers });
 }
 
+function patronPageHtml(env) {
+  const link = env?.PATRON_TEST_CHECKOUT;
+  if (!link || !/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(link)) return PATRONS_HTML;
+  return PATRONS_HTML
+    .replace('<strong>Early days.</strong>', '<strong>Test checkout.</strong> The $10 Patron button opens a Stripe sandbox. Use test payment details only.')
+    .replace(/<button class="([^"]+)" type="button" data-join="patron">([^<]+)<\/button>/g,
+      (_, classes, label) => `<a class="${classes}" href="${link}">${label}</a>`);
+}
+
 async function handlePatron(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname;
   if (!PATRON_ROUTES.includes(path)) return null;
@@ -482,7 +491,7 @@ async function handleRequest(request, env, ctx) {
   // Unlisted concept page: not linked from the site, and marked noindex in both the header and the page.
   if ((patronHost && path === '/concepts/localvocal') || path === '/patrons/concepts/localvocal') return new Response(PATRONS_CONCEPT_LOCALVOCAL_HTML, { headers: { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } })
   if (Object.hasOwn(PATRONS_ASSETS, path)) return new Response(PATRONS_ASSETS[path][1], { headers: { 'Content-Type': PATRONS_ASSETS[path][0], 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } })
-  if (patronHost || path === '/patrons' || path === '/patrons/') return new Response(PATRONS_HTML, { headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, max-age=300', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } })
+  if (patronHost || path === '/patrons' || path === '/patrons/') return new Response(patronPageHtml(env), { headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, max-age=300', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" } })
   if (path === '/tools/lastbook' || path === '/tools/lastbook/') return new Response(LASTBOOK_HTML, {headers: {'Content-Type':'text/html;charset=UTF-8'}})
   if (path === '/classic' || path.startsWith('/classic/')) {
     return new Response(CLASSIC_HTML, { headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app; object-src 'none'; base-uri 'self'" } })

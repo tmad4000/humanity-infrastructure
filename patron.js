@@ -71,6 +71,15 @@ function patronRedirect(location, cookies = []) {
   return new Response(null, { status: 302, headers });
 }
 
+function patronPageHtml(env) {
+  const link = env?.PATRON_TEST_CHECKOUT;
+  if (!link || !/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(link)) return PATRONS_HTML;
+  return PATRONS_HTML
+    .replace('<strong>Early days.</strong>', '<strong>Test checkout.</strong> The $10 Patron button opens a Stripe sandbox. Use test payment details only.')
+    .replace(/<button class="([^"]+)" type="button" data-join="patron">([^<]+)<\/button>/g,
+      (_, classes, label) => `<a class="${classes}" href="${link}">${label}</a>`);
+}
+
 async function handlePatron(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname;
   if (!PATRON_ROUTES.includes(path)) return null;
