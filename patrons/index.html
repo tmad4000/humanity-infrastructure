@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://patronage.humanityinfrastructure.com/" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
 <script src="/patrons/theme.js"></script>
-<link rel="stylesheet" href="/patrons/styles.css?v=0.8.1" />
+<link rel="stylesheet" href="/patrons/styles.css?v=0.8.2" />
 <link rel="stylesheet" href="/patrons/discussion.css?v=0.8.0" />
 </head>
 <body>
@@ -209,12 +209,21 @@
     <div class="section-head">
       <p class="kicker">Your split</p>
       <h2 id="split-h">Explore an example project split</h2>
-      <p>Drag a slider to give a project more or less weight. The rest rebalances.</p>
+      <p>Add any project you use, then drag the sliders to try a different split.</p>
     </div>
 
     <div class="viz-root split-card">
       <div class="example-banner"><strong>Example numbers.</strong> These usage shares are made up to show how the split works. They are not real usage data.</div>
 
+      <form id="example-add-form" class="pick-form">
+        <label for="example-project">Add a project to this example</label>
+        <div class="pick-add">
+          <input id="example-project" list="pick-options" type="text" required maxlength="120" autocomplete="off" placeholder="Enter any project name" />
+          <button class="btn primary small" type="submit">Add project</button>
+        </div>
+        <p class="fineprint">Want it considered for funding? <a href="#nominate" data-nominate-from="example-project">Nominate a project for the catalog</a>.</p>
+        <p class="form-status" id="example-add-status" role="status"></p>
+      </form>
       <div class="split-controls">
         <fieldset class="seg">
           <legend>Monthly amount</legend>
@@ -245,16 +254,17 @@
     <div class="section-head">
       <p class="kicker">Allocation preview</p>
       <h2 id="fund-h">Choose projects for a proposed split</h2>
-      <p>Preview a split by picking projects and assigning each a monthly amount. Saving it records your preferences for a future funding program.</p>
+      <p>Add projects from the catalog and choose a monthly amount for each. Saving your split records your preferences for a future funding program.</p>
     </div>
     <div class="split-card">
       <form id="pick-form" class="pick-form">
-        <label for="pick-search">Add a project</label>
+        <label for="pick-search">Add a project to your split</label>
         <div class="pick-add">
-          <input id="pick-search" list="pick-options" type="text" autocomplete="off" placeholder="Start typing a project name" />
+          <input id="pick-search" list="pick-options" type="text" required maxlength="120" autocomplete="off" placeholder="Search the project catalog" />
           <datalist id="pick-options"></datalist>
-          <button class="btn ghost small" type="submit">Add</button>
+          <button class="btn primary small" type="submit">Add project</button>
         </div>
+        <p class="fineprint">Missing a project? <a href="#nominate" data-nominate-from="pick-search">Nominate it for the catalog</a>.</p>
         <p class="form-status" id="pick-status" role="status"></p>
       </form>
       <ul class="pick-rows" id="pick-rows"></ul>
@@ -631,7 +641,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons · v0.8.1. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons · v0.8.2. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
@@ -692,9 +702,9 @@
   </form>
 </dialog>
 
-<script src="/patrons/app.js?v=0.8.0" defer></script>
+<script src="/patrons/app.js?v=0.8.2" defer></script>
 <script src="/patrons/dependencies.js?v=0.8.0" defer></script>
 <script src="/patrons/discussion.js?v=0.8.0" defer></script>
-<script src="/patrons/lab.js" defer></script>
+<script src="/patrons/lab.js?v=0.8.2" defer></script>
 </body>
 </html>

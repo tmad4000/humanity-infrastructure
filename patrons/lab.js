@@ -74,9 +74,14 @@
   $('#pick-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var input = $('#pick-search'), q = input.value.trim().toLowerCase(), status = $('#pick-status');
-    var hit = entries.filter(function (e) { return e.tier === 'featured' && e.name.toLowerCase() === q; })[0] ||
-      entries.filter(function (e) { return e.tier === 'featured' && q && e.name.toLowerCase().indexOf(q) >= 0; })[0];
-    if (!hit) { say(status, 'No listed project matches. You can nominate it below.', true); return; }
+    var matches = entries.filter(function (e) { return e.tier === 'featured' && q && e.name.toLowerCase().includes(q); });
+    var hit = matches.find(function (e) { return e.name.toLowerCase() === q; }) || (matches.length === 1 && matches[0]);
+    if (!hit) {
+      say(status, matches.length ? 'Choose a specific project from the catalog suggestions.' : 'No matching project. Use the nomination link to suggest it.', true);
+      return;
+    }
+    if (hit.id in picks) { say(status, hit.name + ' is already in your split.'); return; }
+    if (Object.keys(picks).length >= 40) { say(status, 'Your split has 40 projects. Remove one to add another.', true); return; }
     addPick(hit.id, 1); input.value = ''; say(status, 'Added ' + hit.name + '.'); drawPicks();
   });
   pickSave.addEventListener('click', function () {
@@ -230,6 +235,12 @@
 
   // ---- nominate -----------------------------------------------------------------
   var nomForm = $('#nominate-form'), nomStatus = $('#nominate-status');
+  $$('[data-nominate-from]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var field = $('#nom-name');
+      if (!field.value.trim()) field.value = document.getElementById(link.dataset.nominateFrom).value.trim();
+    });
+  });
   nomForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = nomForm.elements, name = f.name.value.trim(), link = f.url.value.trim(), email = f.email.value.trim();
