@@ -90,10 +90,11 @@
   });
 
   // Hooks used by lab.js (fund-your-own split, lists, scan, nominate, sign-in).
+  var catalogData;
   window.hiPatrons = {
     openJoin: openJoin,
     onRow: function (h) { rowHooks.push(h); },
-    onReady: function (h) { readyHooks.push(h); },
+    onReady: function (h) { if (catalogData) h(catalogData); else readyHooks.push(h); },
     redraw: function () { if (entries.length) draw(); },
     filterIds: function (ids, label) { idFilter = { ids: ids, label: label }; $$('.chip').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); draw(); },
     prefillEmail: function (email) { if (email && !emailInput.value) emailInput.value = email; }
@@ -109,18 +110,19 @@
     { id: 'libreoffice', name: 'LibreOffice', usage: 6, c: 'c6' },
     { id: 'other', name: 'All other projects', usage: 4, c: 'c7' }
   ];
-  var weights = EXAMPLE.map(function (p) { return p.usage; });
+  var projects = EXAMPLE.slice();
+  var weights = projects.map(function (p) { return p.usage; });
   var bar = $('#split-bar'), rows = $('#split-rows'), summary = $('#split-summary');
   var segs = [], pctEls = [], usdEls = [], sliders = [];
 
-  EXAMPLE.forEach(function (p, i) {
+  function appendRow(p, i) {
     var seg = el('span', p.c); bar.appendChild(seg); segs.push(seg);
     var li = el('li');
     li.appendChild(el('span', 'sw ' + p.c)).setAttribute('aria-hidden', 'true');
     var lab = el('label', null, p.name); lab.htmlFor = 'w-' + p.id;
-    lab.appendChild(el('span', 'usage', 'Example usage ' + p.usage + '%'));
+    lab.appendChild(el('span', 'usage', p.usage == null ? 'Added to this example' : 'Example usage ' + p.usage + '%'));
     li.appendChild(lab);
-    var s = el('input'); s.type = 'range'; s.min = 0; s.max = 100; s.step = 1; s.value = p.usage; s.id = 'w-' + p.id;
+    var s = el('input'); s.type = 'range'; s.min = 0; s.max = 100; s.step = 1; s.value = weights[i]; s.id = 'w-' + p.id;
     s.addEventListener('input', function () { weights[i] = +s.value; render(); });
     li.appendChild(s); sliders.push(s);
     pctEls.push(li.appendChild(el('span', 'pct')));
@@ -129,6 +131,28 @@
     li.addEventListener('mouseenter', function () { hl(true); }); li.addEventListener('mouseleave', function () { hl(false); });
     seg.addEventListener('mouseenter', function () { hl(true); }); seg.addEventListener('mouseleave', function () { hl(false); });
     rows.appendChild(li);
+  }
+  projects.forEach(appendRow);
+
+  $('#example-add-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = $('#example-project'), name = input.value.trim(), status = $('#example-add-status');
+    if (!name) { status.textContent = 'Enter a project name.'; input.focus(); return; }
+    var existing = projects.findIndex(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+    if (existing >= 0) {
+      status.textContent = projects[existing].name + ' is already in this example.';
+      sliders[existing].focus();
+      return;
+    }
+    var i = projects.length;
+    var project = { id: 'added-' + i, name: name, c: 'c' + (i % 7 + 1) };
+    projects.push(project);
+    weights.push(10);
+    appendRow(project, i);
+    render();
+    status.textContent = 'Added ' + name + '. Adjust its slider to change its share.';
+    input.value = '';
+    sliders[i].focus();
   });
 
   function render() {
@@ -139,8 +163,8 @@
     var pool = Math.max(amt - feeMonth, 0);
     var total = weights.reduce(function (a, b) { return a + b; }, 0);
     var changed = false;
-    EXAMPLE.forEach(function (p, i) {
-      var share = total ? weights[i] / total : 1 / EXAMPLE.length;
+    projects.forEach(function (p, i) {
+      var share = total ? weights[i] / total : 1 / projects.length;
       segs[i].style.flexGrow = String(Math.max(share, 0.0001));
       segs[i].title = p.name + ': ' + Math.round(share * 100) + '% · ' + money(pool * share);
       pctEls[i].textContent = Math.round(share * 100) + '%';
@@ -156,7 +180,15 @@
   $$('input[name="amt"]').forEach(function (r) { r.addEventListener('change', function () { if (r.value === '1') $('input[name="bill"][value="year"]').checked = true; }); });
   $$('input[name="amt"], input[name="bill"]').forEach(function (r) { r.addEventListener('change', render); });
   $('#split-reset').addEventListener('click', function () {
-    EXAMPLE.forEach(function (p, i) { weights[i] = p.usage; sliders[i].value = p.usage; }); render();
+    projects = EXAMPLE.slice();
+    weights = projects.map(function (p) { return p.usage; });
+    bar.replaceChildren();
+    rows.replaceChildren();
+    segs = []; pctEls = []; usdEls = []; sliders = [];
+    projects.forEach(appendRow);
+    $('#example-add-form').reset();
+    $('#example-add-status').textContent = '';
+    render();
   });
   render();
 
@@ -227,6 +259,7 @@
     e.target.textContent = showAll ? 'Show featured projects only' : 'Show every public repository'; draw();
   });
   fetch('/patrons/catalog.json').then(function (r) { return r.json(); }).then(function (d) {
+    catalogData = d;
     entries = d.entries;
     $('#stat-featured').textContent = d.summary.counts.featured;
     $('#stat-open').textContent = d.summary.counts.open;

@@ -297,9 +297,10 @@ dialog::backdrop { background: rgba(5, 8, 14, .6); }
 .field textarea, .pick-add input { width: 100%; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); font: inherit; padding: 10px 12px; }
 .field textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; resize: vertical; }
 #nom-why { font-family: inherit; font-size: 1rem; }
-.pick-form > label { display: block; font-size: .82rem; color: var(--muted); font-weight: 550; margin-bottom: 6px; }
+.pick-form > label { display: block; font-size: 1rem; color: var(--text); font-weight: 650; margin-bottom: 6px; }
 .pick-add { display: flex; gap: 10px; }
-.pick-add input { min-height: 40px; padding: 0 12px; }
+.pick-add .btn { white-space: nowrap; }
+.pick-add input { min-width: 0; min-height: 40px; padding: 0 12px; }
 .pick-rows, .scan-out, .chips-list { list-style: none; padding: 0; margin: 0; }
 .pick-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 10px 4px; border-top: 1px solid var(--border); }
 .pick-rows li.empty, .chips-list li.empty { display: block; color: var(--faint); font-size: .9rem; border: 0; background: none; padding: 10px 4px; }
