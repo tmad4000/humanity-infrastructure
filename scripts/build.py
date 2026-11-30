@@ -1,4 +1,5 @@
 from pathlib import Path
+from chat_sources import HOME, PATRONS, build_sources
 import os, re, json, mimetypes
 
 def escape_js(s):
@@ -7,18 +8,23 @@ def escape_js(s):
     s = s.replace('${', '\\${')
     return s
 
+def with_chat(html, page):
+    tags = ('<link rel="stylesheet" href="/site-chat/launcher.css">' +
+            '<script defer src="/site-chat/launcher.js" data-page="' + page + '"></script>')
+    return html.replace('</head>', tags + '</head>', 1)
+
 discussion_form = Path('patrons/discussion-form.html').read_text()
-with open('index.html') as f: main = f.read().replace('<!-- discussion form -->', discussion_form)
-with open('v2.html') as f: v2 = f.read()
-with open('v3.html') as f: v3 = f.read()
-with open('classic.html') as f: classic = f.read()
-with open('versions/v4/index.html') as f: archive_v4 = f.read()
+with open('index.html') as f: main = with_chat(f.read().replace('<!-- discussion form -->', discussion_form), HOME)
+with open('v2.html') as f: v2 = with_chat(f.read(), HOME + 'v2')
+with open('v3.html') as f: v3 = with_chat(f.read(), HOME + 'v3')
+with open('classic.html') as f: classic = with_chat(f.read(), HOME + 'classic')
+with open('versions/v4/index.html') as f: archive_v4 = with_chat(f.read(), HOME + 'v4')
 import base64
 designs = {}
 for p in sorted(Path('designs').rglob('*')):
     if p.is_file():
         mime = mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
-        designs['/' + p.as_posix()] = [mime, base64.b64encode(p.read_bytes()).decode()]
+        designs['/' + p.as_posix()] = [mime, base64.b64encode(with_chat(p.read_text(), HOME + str(p.parent) + '/').encode() if p.suffix == '.html' else p.read_bytes()).decode()]
 
 with open('og-card.png','rb') as f: og_b64 = base64.b64encode(f.read()).decode()
 
@@ -29,6 +35,11 @@ worker = f"""export default {{
 async function handleRequest(request, env, ctx) {{
   const url = new URL(request.url)
   const path = url.pathname
+  if (path === '/api/site-chat') return siteChat(request, env)
+  if (Object.hasOwn(CHAT_ASSETS, path)) {{
+    const [type,body] = CHAT_ASSETS[path]
+    return new Response(body, {{headers: {{'Content-Type':type+';charset=UTF-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'"}}}})
+  }}
   const signup = await handleSignup(request, env, ctx)
   if (signup) return signup
   if (path === '/analytics.js') return new Response(ANALYTICS_JS, {{ headers: {{ 'Content-Type': 'application/javascript;charset=UTF-8', 'Cache-Control': 'public, max-age=300' }} }})
@@ -81,17 +92,17 @@ async function handleRequest(request, env, ctx) {{
   if (path === '/v1' || path.startsWith('/v1/')) {{
     return Response.redirect('https://humanityinfrastructure.com/', 301)
   }}
-  return new Response(MAIN_HTML, {{ headers: {{ 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app; frame-src 'none'; object-src 'none'; base-uri 'self'" }} }})
+  return new Response(MAIN_HTML, {{ headers: {{ 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app; frame-src " + url.origin + "/site-chat/panel; object-src 'none'; base-uri 'self'" }} }})
 }}
 
 const ANALYTICS_JS = `{escape_js(Path('analytics.js').read_text())}`
 const X_EMBED_JS = `{escape_js(Path('scripts/x-embed.js').read_text())}`
 const DESIGN_ASSETS = {json.dumps(designs)}
-const PATRONS_CONCEPT_LOCALVOCAL_HTML = {json.dumps(Path('patrons/concept-localvocal.html').read_text(), ensure_ascii=True)}
-const PATRONS_BEYOND_HTML = {json.dumps(Path('patrons/beyond.html').read_text(), ensure_ascii=True)}
-const PATRONS_HTML = {json.dumps(Path('patrons/index.html').read_text().replace('<!-- discussion form -->', discussion_form), ensure_ascii=True)}
+const PATRONS_CONCEPT_LOCALVOCAL_HTML = {json.dumps(with_chat(Path('patrons/concept-localvocal.html').read_text(), PATRONS + 'concepts/localvocal'), ensure_ascii=True)}
+const PATRONS_BEYOND_HTML = {json.dumps(with_chat(Path('patrons/beyond.html').read_text(), PATRONS + 'beyond'), ensure_ascii=True)}
+const PATRONS_HTML = {json.dumps(with_chat(Path('patrons/index.html').read_text().replace('<!-- discussion form -->', discussion_form), PATRONS), ensure_ascii=True)}
 const PATRONS_ASSETS = {json.dumps({'/patrons/' + name: [mime, Path('patrons/' + name).read_text()] for name, mime in [('styles.css', 'text/css;charset=UTF-8'), ('discussion.css', 'text/css;charset=UTF-8'), ('discussion.js', 'application/javascript;charset=UTF-8'), ('dependencies.js', 'application/javascript;charset=UTF-8'), ('app.js', 'application/javascript;charset=UTF-8'), ('lab.js', 'application/javascript;charset=UTF-8'), ('concept.js', 'application/javascript;charset=UTF-8'), ('theme.js', 'application/javascript;charset=UTF-8'), ('catalog.json', 'application/json;charset=UTF-8')]}, ensure_ascii=True)}
-const LASTBOOK_HTML = {json.dumps(Path('tools/lastbook.html').read_text())}
+const LASTBOOK_HTML = {json.dumps(with_chat(Path('tools/lastbook.html').read_text(), HOME + 'tools/lastbook'))}
 const MAIN_HTML = `{escape_js(main)}`
 const V2_HTML = `{escape_js(v2)}`
 const V3_HTML = `{escape_js(v3)}`
@@ -104,6 +115,12 @@ items = json.loads(Path('interest-items.json').read_text())
 interest_ui = Path('interest-ui.js').read_text().replace('__INTEREST_ITEMS__', json.dumps(items, ensure_ascii=True))
 patron_ids = [e['id'] for e in json.loads(Path('patrons/catalog.json').read_text())['entries'] if e['tier'] == 'featured']
 worker = 'const PATRON_PROJECT_IDS = ' + json.dumps(patron_ids) + ';\nconst INTEREST_ITEMS = ' + json.dumps(items, ensure_ascii=True) + ';\n' + Path('welcome.js').read_text() + '\n' + Path('signup.js').read_text() + '\n' + Path('interest.js').read_text() + '\n' + Path('patron-funding.js').read_text() + '\n' + Path('patron.js').read_text() + '\n' + worker + '\nconst INTEREST_UI = ' + json.dumps(interest_ui, ensure_ascii=True) + ';\n'
+chat_files = [('panel.html', 'text/html'), ('panel.js', 'application/javascript'), ('panel.css', 'text/css'),
+              ('launcher.js', 'application/javascript'), ('launcher.css', 'text/css')]
+chat_assets = {'/site-chat/' + ('panel' if name == 'panel.html' else name):
+               [mime, Path('site-chat', name).read_text()] for name, mime in chat_files}
+worker += '\nconst CHAT_SOURCES = ' + json.dumps(build_sources()) + ';\n'
+worker += 'const CHAT_ASSETS = ' + json.dumps(chat_assets) + ';\n' + Path('site-chat/server.js').read_text()
 with open('worker.js', 'w') as f:
     f.write(worker)
 print(f"worker.js rebuilt: {len(worker)} bytes")

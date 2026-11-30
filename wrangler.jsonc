@@ -11,6 +11,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
+  "ai": { "binding": "AI" },
   "d1_databases": [
     {
       "binding": "SIGNUPS",
@@ -25,6 +26,7 @@
         "PATRON_TEST_CHECKOUT": "https://buy.stripe.com/test_6oU3cv1kYaIQ823f7QgYU00"
       },
       "workers_dev": true,
+      "ai": { "binding": "AI" },
       "d1_databases": [
         {
           "binding": "SIGNUPS",
