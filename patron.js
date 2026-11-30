@@ -79,7 +79,7 @@ function patronPageHtml(env, hostname) {
     return PATRONS_HTML.replaceAll('data-patron-checkout href="__PATRON_CHECKOUT__"', 'data-patron-checkout href="https://patronage.humanityinfrastructure.com/#tiers"');
   }
   return PATRONS_HTML.replaceAll('__PATRON_CHECKOUT__', link)
-    .replace('<strong>Patron subscriptions are open.</strong> $10 USD per month, billed by Ideaflow through Stripe.',
+    .replace('<strong>Monthly patronage is open.</strong> $10 USD per month, billed by Ideaflow through Stripe.',
       '<strong>Test checkout.</strong> Use test payment details only.');
 }
 
