@@ -57,3 +57,9 @@ See [signup operations](SIGNUP-OPERATIONS.md) for storage, secrets, CSV export, 
 Original code is [MIT licensed](LICENSES/MIT.txt). Original written content is
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party material retains its existing
 rights and notices; linked projects are not relicensed. See [scope and attribution](LICENSE).
+
+## Website chat
+
+The small “Chat with this website” button loads the sidebar on first use. The main Worker serves its assets and handles `POST /api/site-chat`. The separate contributor Worker includes the same launcher. Archives and design files get the launcher in the generated site; their original files are preserved.
+
+Run `python3 scripts/build.py` and `node --test tests/*.test.cjs`. The preview needs the Workers AI binding, existing SIGNUPS database and RATE_LIMIT_SALT secret. Open the homepage, ask a question, follow a source, then close with Escape. The build extracts public excerpts from site pages and catalog entries. The model receives the question, up to six recent messages and matching excerpts. Conversation history uses tab-scoped session storage on each origin and can be cleared from the sidebar. The site database stores usage counters, with limits of 20 questions per connection per hour and 120 total per UTC day.

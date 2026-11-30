@@ -323,7 +323,7 @@ a:hover{text-decoration:underline}
 footer{padding:40px 0 60px;text-align:center;border-top:1px solid var(--border);margin-top:60px}
 footer a{font-family:var(--mono);font-size:.78rem;color:var(--faint);margin:0 12px}
 </style>
-</head>
+<link rel="stylesheet" href="/site-chat/launcher.css"><script defer src="/site-chat/launcher.js" data-page="https://humanityinfrastructure.com/contribute"></script></head>
 <body>
 
 <div class="topbar">
