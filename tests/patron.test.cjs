@@ -274,6 +274,12 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'hi-worker-')),'worker.mjs');fs.writeFileSync(tmp,worker);t.after(()=>fs.rmSync(path.dirname(tmp),{recursive:true,force:true}));
  const mod=await import(tmp),hit=async u=>mod.default.fetch(new Request(u),{}, {});
  const live=await (await hit('https://patronage.humanityinfrastructure.com/')).text();
+ assert.match(live, /id="original-prompt"/);
+ assert.match(live, /literally all of the free software in the world that you use/);
+ const homepage = await (await hit('https://humanityinfrastructure.com/')).text();
+ assert.match(homepage, /https:\/\/patronage\.humanityinfrastructure\.com\/#original-prompt/);
+ assert.match(homepage, /data-discussion="site"/);
+ assert.match(live, /data-discussion="funding"/);
  assert.equal(live.split('href="https://buy.stripe.com/6oU3cv1kYaIQ823f7QgYU00"').length-1,4);
  assert.doesNotMatch(live,/__PATRON_CHECKOUT__|buy\.stripe\.com\/test_/);
  const demoLink='https://buy.stripe.com/test_demo';

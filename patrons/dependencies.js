@@ -70,8 +70,9 @@ function updatePriority() {
 }
 for (const control of [library, effort, funded]) control.addEventListener('change', updatePriority);
 updatePriority();
-function openLinkedExplorer() {
-  if (location.hash === '#dependency-explorer') document.querySelector('#dependency-explorer').open = true;
+function openLinkedSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') target.open = true;
 }
-addEventListener('hashchange', openLinkedExplorer);
-openLinkedExplorer();
+addEventListener('hashchange', openLinkedSection);
+openLinkedSection();

@@ -440,3 +440,7 @@ dialog::backdrop { background: rgba(5, 8, 14, .6); }
 .score-controls label { display: grid; gap: 3px; font-size: .88rem; }
 .score-controls select { background: var(--bg); color: var(--text); font: inherit; border: 1px solid var(--border-strong); padding: 8px; border-radius: 6px; }
 #score-result { display: block; font-weight: 600; margin-bottom: 8px; }
+
+.origin-note, #proposal-discussion { margin-top: 1.25rem; }
+.origin-note blockquote { margin: 1rem 0; max-width: 64ch; border-left: 2px solid var(--accent); padding-left: 1rem; }
+.origin-note p + p, #funding-proposal .rule-card p + p { margin-top: .8em; }

@@ -6,14 +6,6 @@ for (const section of document.querySelectorAll('[data-discussion]')) {
   const submitStatus = section.querySelector('[data-submit-status]');
 
   if (!form) continue;
-  if (section.tagName === 'DETAILS') {
-    const openLinkedDiscussion = () => {
-      if (location.hash === '#' + section.id) section.open = true;
-    };
-    window.addEventListener('hashchange', openLinkedDiscussion);
-    openLinkedDiscussion();
-  }
-
   async function loadComments() {
     try {
       const response = await fetch(url);
