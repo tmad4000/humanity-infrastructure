@@ -1,6 +1,17 @@
 (() => {
   if (self !== top || document.getElementById('hi-chat-launcher')) return;
   const rootPage = document.currentScript.dataset.page;
+  // The contributor Worker shares this launcher but renders its own footer.
+  if (!document.getElementById('hi-footer-feedback')) {
+    const footer = document.querySelector('body > footer, main > footer, footer.site-footer') || document.body;
+    const feedback = document.createElement('a');
+    feedback.id = 'hi-footer-feedback';
+    feedback.textContent = 'Give feedback';
+    feedback.href = '/feedback#' + new URLSearchParams({page:rootPage});
+    feedback.target = '_blank';
+    feedback.rel = 'noopener';
+    (footer.querySelector(':scope > .wrap') || footer).append(feedback);
+  }
   const trigger = document.createElement('button');
   trigger.id = 'hi-chat-launcher';
   trigger.type = 'button';
