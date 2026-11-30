@@ -274,6 +274,12 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'hi-worker-')),'worker.mjs');fs.writeFileSync(tmp,worker);t.after(()=>fs.rmSync(path.dirname(tmp),{recursive:true,force:true}));
  const mod=await import(tmp),hit=async u=>mod.default.fetch(new Request(u),{}, {});
  const live=await (await hit('https://patronage.humanityinfrastructure.com/')).text();
+ assert.match(live, /id="original-prompt"/);
+ assert.match(live, /literally all of the free software in the world that you use/);
+ const homepage = await (await hit('https://humanityinfrastructure.com/')).text();
+ assert.match(homepage, /https:\/\/patronage\.humanityinfrastructure\.com\/#original-prompt/);
+ assert.match(homepage, /data-discussion="site"/);
+ assert.match(live, /data-discussion="funding"/);
  assert.equal(live.split('href="https://buy.stripe.com/6oU3cv1kYaIQ823f7QgYU00"').length-1,4);
  assert.doesNotMatch(live,/__PATRON_CHECKOUT__|buy\.stripe\.com\/test_/);
  const demoLink='https://buy.stripe.com/test_demo';
@@ -315,4 +321,31 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  for(const e of catalog.entries){assert.match(e.link,/^https:\/\//);if(e.repo)assert.match(e.repo,/^https:\/\//);}
  const unlinked=catalog.entries.find(e=>e.id==='unlinked');assert.equal(unlinked.status,'open');assert.equal(unlinked.license,'AGPL-3.0');assert.equal(unlinked.repo,'https://github.com/opentoolshub/unlinked');
  assert.ok(html.includes('Today '+catalog.summary.counts.open+' of the '+catalog.summary.counts.featured+' listed projects'),'the page count matches the catalog');
+});
+
+test('discussion posts are moderated independently of projects and other topics', async t => {
+ const f = fixture(t);
+ const site = '/api/discussion?topic=site';
+ const funding = '/api/discussion?topic=funding';
+ const read = async url => (await f.get(url)).json();
+ assert.equal((await f.get('/api/discussion?topic=other')).status,404);
+ assert.equal((await f.send(site,{comment:'x'},{headers:{Origin:'https://elsewhere.example'}})).status,403);
+ assert.equal((await f.send(site,{comment:' '})).status,400);
+ assert.equal((await f.send(site,{comment:'x'.repeat(501)})).status,400);
+ const client = {ip:'203.0.113.30'};
+ assert.equal((await f.send(funding,{comment:'Please consider maintenance.',name:' Pat '},client)).status,200);
+ assert.equal((await f.send(funding,{comment:'Second idea.'},client)).status,200);
+ assert.deepEqual(await read(funding),{comments:[]});
+ const rows = await f.vrows();
+ assert.equal(rows.length,2);
+ const row = rows.find(r=>r.comment==='Please consider maintenance.');
+ assert.equal(row.project_id,'discussion:funding');
+ const review = (r,status) => f.admin('/admin/patron-voices/moderate',{id:r.id,status,updated_at:r.updated_at});
+ assert.equal((await review(row,'approved')).status,200);
+ assert.deepEqual((await read(funding)).comments,[{name:'Pat',text:row.comment,date:row.created_at.slice(0,10)}]);
+ assert.deepEqual(await read(site),{comments:[]});
+ assert.deepEqual(await f.voices(),{counts:{},comments:[]});
+ const approved = (await f.vrows()).find(r=>r.id===row.id);
+ assert.equal((await review(approved,'declined')).status,200);
+ assert.deepEqual(await read(funding),{comments:[]});
 });

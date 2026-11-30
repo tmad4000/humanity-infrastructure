@@ -15,7 +15,8 @@
 <link rel="canonical" href="https://patronage.humanityinfrastructure.com/" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
 <script src="/patrons/theme.js"></script>
-<link rel="stylesheet" href="/patrons/styles.css?v=0.7.3" />
+<link rel="stylesheet" href="/patrons/styles.css?v=0.8.0" />
+<link rel="stylesheet" href="/patrons/discussion.css?v=0.8.0" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
       <a href="#funding-report">Funding</a>
       <a href="#say">Have a say</a>
       <a href="#catalog">Catalog</a>
-      <a href="#lists">Lists</a>
+      <a href="#scan">Your software</a>
       <a href="#makers">For makers</a>
       <a href="#honest">Caveats</a>
     </nav>
@@ -89,7 +90,45 @@
     <div class="rule-card">
       <h3>Who can receive money <span class="proposed">Proposed rule</span></h3>
       <p>A project receives money when its source is public under an open license and its maintainers have agreed to take part. Today 17 of the 94 listed projects meet the license test. Most of the Ideaflow suite is free to use but not open yet, and many public repositories still need a license. The catalog shows where each one stands.</p>
+      <p><a href="#funding-proposal">How could maintainers tell us what they need?</a> · <a href="#dependency-explorer">Explore sample dependency paths</a> · <a href="#original-prompt">Read the original patronage idea</a></p>
     </div>
+    <details id="original-prompt" class="patron-disclosure origin-note">
+      <summary>The original patronage idea, in Jacob’s words</summary>
+      <p class="fineprint">Lightly edited excerpts from the prompt Jacob Cole gave the page builder and a follow-up message, November 2026.</p>
+      <blockquote>
+        <p>I think open source is actually a feature because customizability is a huge benefit.</p>
+        <p>The idea I have is a single fixed patronage subscription for $10 a month for literally all of the free software in the world that you use. It would reward different pieces of software depending on relative usage by default. But you could decide more of it should go to one project if you genuinely find it more useful than the metrics show.</p>
+        <p>Ultimately, I think you could get public and private grants, even a portion of taxpayer dollars toward this. Imagine if a portion of our taxes became discretionary. If the subway system is terrible, we could take some of our share out of it and put it into the local community composting initiative, which is awesome.</p>
+        <p>I suspect some of the crypto communities would be down to do this. If we started with a really small contribution, I think we could start a movement that patronage for software is cool. Maybe we could offer people a software patron badge and event invites.</p>
+      </blockquote>
+      <h3>How a maintainer might ask</h3>
+      <blockquote>
+        <p>If people use it a lot, you could send them a friendly notice to optionally donate. I think the way to ask would be through expressing your need, if you have one. If you’re already well supported, then no worries.</p>
+        <p>I’m thinking of Marshall Rosenberg’s approach in Nonviolent Communication. If the software is really adding benefit to your life and you would like to express your gratitude, you could help by donating. Tell people which projects you’re trying to push forward and whose needs it would help meet. Other ways to support the project include giving it a repost or dropping a star on its GitHub repo.</p>
+      </blockquote>
+    </details>
+  </div>
+</section>
+
+<section id="funding-proposal" aria-labelledby="proposal-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Open proposal</p>
+      <h2 id="proposal-h">Let maintainers tell us where the next dollar helps</h2>
+      <p>The pool depends on what patrons contribute each month. Here’s one way projects could help decide where that money goes.</p>
+    </div>
+    <div class="rule-card">
+      <h3>What would funding make possible?</h3>
+      <p>A maintainer could name a piece of work, give a one-time or monthly target, and say how long support is needed. They could share how much is already covered by grants, sponsors or revenue, how readily they can raise more, and what gap remains. A reviewer would confirm their connection to the project before publishing the request.</p>
+      <p>For example, a release that costs $2,000 and already has $1,500 committed could list a $500 gap. Once covered, the maintainer could pause the request, invite a word of thanks, or point to an upstream library that still needs help.</p>
+      <p>A project could invite people who use it often to give if they want to. A maintainer might say, “If this tool helped you, a contribution would give me time to fix the screen reader bugs in the next release.” Someone could also share the project, star its repository, or write about what it helped them do. The software would stay available either way.</p>
+      <p>That signal of funding need could guide the default split. A patron who picked a project directly would be asked before their share went elsewhere.</p>
+      <p><a href="#nominate">Send a project or funding need for review</a> · <a href="#proposal-discussion">Discuss the proposal</a></p>
+    </div>
+    <details id="proposal-discussion" class="patron-disclosure" data-discussion="funding">
+      <summary>Discuss the funding proposal</summary>
+      <!-- discussion form -->
+    </details>
   </div>
 </section>
 
@@ -403,9 +442,48 @@
     <div class="section-head">
       <p class="kicker">Scan your stack</p>
       <h2 id="scan-h">See the free software you already depend on</h2>
-      <p>Paste or open a dependency file. It is read in your browser and is not uploaded. Nothing is sent unless you press Nominate, and then only the package names you ticked.</p>
+      <p>Start with the tools on your own computer, or explore what three public projects have in common.</p>
     </div>
+    <div class="scan-prompts">
+      <h3>Ask your assistant</h3>
+      <p>Copy this into an assistant with read access to your computer or repository.</p>
+      <p id="inventory-prompt" class="prompt-body">What free or open-source software am I using? Look at the installed apps, command-line tools, and project files you can read. For each project, tell me what I use it for, which file or installed record identifies it, and where its source and license are published. Distinguish open source from software that is simply free to use. Group duplicates and tell me what you couldn’t inspect.</p>
+      <button class="btn ghost small" type="button" data-copy-prompt="inventory-prompt">Copy inventory prompt</button>
+      <details class="patron-disclosure">
+        <summary>Find dependencies recursively</summary>
+        <p id="recursive-prompt" class="prompt-body">For each project in that inventory, follow its dependencies recursively. Start from manifests, lockfiles and license notices. Show direct and transitive dependencies, the versions you can verify, and an example path from the app to each library. Count distinct apps that depend on a library only once each. Separate runtime, build and optional dependencies. Mark cycles, missing evidence and any limits on depth or coverage. Use read-only inspection and keep local paths private if I share the report.</p>
+        <button class="btn ghost small" type="button" data-copy-prompt="recursive-prompt">Copy both prompts</button>
+      </details>
+      <p id="prompt-status" role="status"></p>
+    </div>
+    <details id="dependency-explorer" class="patron-disclosure dependency-explorer">
+      <summary>Explore real dependency paths and try a funding score</summary>
+      <div class="explorer-body">
+        <h3>What sits underneath an app?</h3>
+        <p>Follow a few runtime paths from three open projects. Each arrow means the package on its left declares the one on its right. These are selected paths from specific versions.</p>
+        <div id="dependency-paths"></div>
+        <details class="patron-disclosure"><summary>Sources and version scope</summary>
+          <p>Unlinked’s public lockfile resolves the versions on its paths. The Express and Koa examples use compatible versions of their declared dependencies. Reach counts package names across these three roots, including across versions.</p>
+          <ul>
+            <li><a href="https://github.com/opentoolshub/unlinked/blob/8c764d9189a978b12bcbf47e4ad9633b00e30723/package-lock.json">Unlinked lockfile at 8c764d9</a></li>
+            <li><a href="https://github.com/expressjs/express/blob/4.21.2/package.json">Express 4.21.2 manifest</a> · <a href="https://github.com/koajs/koa/blob/2.15.4/package.json">Koa 2.15.4 manifest</a></li>
+            <li><a href="https://registry.npmjs.org/accepts/1.3.8">accepts 1.3.8 manifest</a> · <a href="https://registry.npmjs.org/mime-types/2.1.35">mime-types 2.1.35 manifest</a></li>
+          </ul>
+        </details>
+        <h3>What would another funding dollar change?</h3>
+        <p>Try a proposed priority score. A widely used library can score lower if a dependable replacement is easy to build or its work is already funded. Include compatibility, testing and ongoing maintenance when judging replacement effort.</p>
+        <div class="score-controls">
+          <label>Library <select id="score-library"></select></label>
+          <label>Replacement effort <select id="score-effort"><option value="0.25">Low</option><option value="0.5" selected>Moderate</option><option value="1">High</option></select></label>
+          <label>Need already funded <select id="score-funded"><option value="0">0%</option><option value="0.5" selected>50%</option><option value="1">100%</option></select></label>
+        </div>
+        <output id="score-result" aria-live="polite"></output>
+        <p class="fineprint">Score = 100 × share of sample projects reached × replacement effort (¼, ½, or 1) × unfunded share. The last two inputs are your assumptions. This experiment has no effect on payouts.</p>
+      </div>
+    </details>
     <div class="split-card">
+      <h3>Scan a dependency file in your browser</h3>
+      <p>Paste or open a dependency file. It is read in your browser and is not uploaded. Nothing is sent unless you press Nominate, and then only the package names you ticked.</p>
       <div class="field"><label for="scan-text">package.json, requirements.txt, Cargo.toml, go.mod, Gemfile or Brewfile</label>
         <textarea id="scan-text" rows="7" spellcheck="false" placeholder='{ "dependencies": { "react": "^19.0.0" } }'></textarea></div>
       <p class="cta-row">
@@ -426,12 +504,12 @@
       <p class="kicker">Nominate</p>
       <h2 id="nominate-h">Something missing? Add it.</h2>
       <p class="muted">Patronage is meant to cover all the free software people use, not only ours. Tell us what belongs. Each nomination goes to a private review queue; a person checks the project, its license and its maintainers before it is listed.</p>
-      <p class="fineprint">We store what you enter here privately. Your email is optional and is used only to write to you about this nomination.</p>
+      <p class="fineprint">Maintainers can include their target, existing support and remaining gap, or tell us they’re covered. We store what you enter here privately. Your email is optional and is used only to write to you about this nomination.</p>
     </div>
     <form id="nominate-form" class="split-card" novalidate>
       <div class="field"><label for="nom-name">Project name</label><input id="nom-name" name="name" type="text" maxlength="120" required /></div>
       <div class="field"><label for="nom-url">Link</label><input id="nom-url" name="url" type="url" maxlength="300" placeholder="https://" required /></div>
-      <div class="field"><label for="nom-why">Why it matters to you (optional)</label><textarea id="nom-why" name="why" rows="3" maxlength="500"></textarea></div>
+      <div class="field"><label for="nom-why">Why it matters or what funding would cover (optional)</label><textarea id="nom-why" name="why" rows="3" maxlength="500"></textarea></div>
       <div class="field"><label for="nom-email">Your email (optional)</label><input id="nom-email" name="email" type="email" autocomplete="email" /></div>
       <div class="hp" aria-hidden="true"><label for="nom-website">Website</label><input id="nom-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
       <button class="btn primary block" type="submit">Send for review</button>
@@ -546,7 +624,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons · v0.7.3. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons · v0.8.0. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
@@ -607,7 +685,9 @@
   </form>
 </dialog>
 
-<script src="/patrons/app.js?v=0.7.3" defer></script>
+<script src="/patrons/app.js?v=0.8.0" defer></script>
+<script src="/patrons/dependencies.js?v=0.8.0" defer></script>
+<script src="/patrons/discussion.js?v=0.8.0" defer></script>
 <script src="/patrons/lab.js" defer></script>
 </body>
 </html>

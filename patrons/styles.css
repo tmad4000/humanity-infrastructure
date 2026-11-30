@@ -421,3 +421,26 @@ dialog::backdrop { background: rgba(5, 8, 14, .6); }
 .funding-nominate { margin-top: 18px; }
 .funding-progress { display: grid; gap: 6px; margin-bottom: 24px; color: var(--muted); font-size: .88rem; }
 .funding-progress progress { width: 100%; height: .7rem; accent-color: var(--accent); }
+
+.scan-prompts, .dependency-explorer { margin: 20px 0; padding: 20px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--card); }
+.scan-prompts h3, .explorer-body h3 { margin-bottom: 8px; }
+.prompt-body { border-left: 3px solid var(--accent); margin: 12px 0; padding-left: 14px; }
+.patron-disclosure summary { color: var(--accent); font-weight: 600; cursor: pointer; }
+.scan-prompts details, .explorer-body details { margin-top: 18px; }
+#prompt-status:not(:empty) { margin-top: 8px; }
+#prompt-status textarea { display: block; width: 100%; font: inherit; }
+.explorer-body { margin-top: 16px; }
+.explorer-body h3:not(:first-child) { margin-top: 26px; }
+#dependency-paths article { border-left: 2px solid var(--border-strong); padding-left: 14px; margin: 16px 0; }
+#dependency-paths h4 { margin: 0 0 4px; }
+.dep-chain { font-size: .86rem; line-height: 2.2; }
+.dep-chain span { display: inline-block; background: var(--bg-soft); border: 1px solid var(--border); padding: 0 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.dep-chain .selected { color: var(--open-text); background: var(--open-bg); border-color: var(--accent); }
+.score-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+.score-controls label { display: grid; gap: 3px; font-size: .88rem; }
+.score-controls select { background: var(--bg); color: var(--text); font: inherit; border: 1px solid var(--border-strong); padding: 8px; border-radius: 6px; }
+#score-result { display: block; font-weight: 600; margin-bottom: 8px; }
+
+.origin-note, #proposal-discussion { margin-top: 1.25rem; }
+.origin-note blockquote { margin: 1rem 0; max-width: 64ch; border-left: 2px solid var(--accent); padding-left: 1rem; }
+.origin-note p + p, #funding-proposal .rule-card p + p { margin-top: .8em; }

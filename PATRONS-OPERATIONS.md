@@ -103,3 +103,7 @@ done
 ```
 
 The secret is versioned with the Worker. After a rollback, recheck the publication state and reapply the off binding if needed. Switching off stops this site serving the figures on new requests. A previously public page may already have been saved by visitors. Run `node --test tests/patron-funding.test.cjs` after rebuilding to exercise publication, withdrawal, the calculation, and both routes using synthetic figures.
+
+## Site and funding discussions
+
+The homepage and funding proposal each have a moderated comment thread. Their topic keys are `site` and `funding`. GET `/api/discussion?topic=funding` returns the 30 most recent approved posts for that topic. A same-origin JSON POST to the same URL accepts a comment and an optional public display name. Submissions enter the existing voices moderation queue as `discussion:site` or `discussion:funding`. Use the existing protected CSV and revision-checked moderation endpoint described above. These posts are excluded from project voice counts and feeds. Funding requests with private contact details belong in the nomination form.
