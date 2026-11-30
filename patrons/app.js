@@ -100,12 +100,12 @@
 
   // ---- allocation preview (illustrative numbers only) ------------------------
   var EXAMPLE = [
-    { id: 'vision', name: 'Vision', usage: 40, c: 'c1' },
-    { id: 'buzz', name: 'Buzz', usage: 20, c: 'c2' },
-    { id: 'openchat', name: 'OpenChat', usage: 12, c: 'c3' },
-    { id: 'wikihub', name: 'WikiHub', usage: 10, c: 'c4' },
-    { id: 'noos', name: 'Noos', usage: 8, c: 'c5' },
-    { id: 'lastbook', name: 'Lastbook', usage: 6, c: 'c6' },
+    { id: 'vlc', name: 'VLC', usage: 40, c: 'c1' },
+    { id: 'ffmpeg', name: 'FFmpeg', usage: 20, c: 'c2' },
+    { id: 'curl', name: 'curl', usage: 12, c: 'c3' },
+    { id: 'libpng', name: 'libpng', usage: 10, c: 'c4' },
+    { id: 'git', name: 'Git', usage: 8, c: 'c5' },
+    { id: 'libreoffice', name: 'LibreOffice', usage: 6, c: 'c6' },
     { id: 'other', name: 'All other projects', usage: 4, c: 'c7' }
   ];
   var weights = EXAMPLE.map(function (p) { return p.usage; });
@@ -148,7 +148,7 @@
       if (weights[i] !== p.usage) changed = true;
     });
     summary.textContent = 'Of ' + money(amt) + ' a month, about ' + money(feeMonth) + ' goes to card fees' +
-      (yearly ? ' (one yearly charge)' : '') + ' and ' + money(pool) + ' reaches projects. ' +
+      (yearly ? ' (one yearly charge)' : '') + ' and ' + money(pool) + ' would be available for projects in this example. ' +
       (changed ? 'You have changed the split from the usage default.' : 'This is the usage default.');
   }
   // The $1 level is billed yearly, so choosing it switches the billing control to match.

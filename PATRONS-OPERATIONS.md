@@ -68,3 +68,38 @@ The standard Patron links are rendered by `patronPageHtml` in `patron.js`. The t
 2. `./deploy.sh --env preview`, check `/patrons` and one synthetic `@example.com` submission, then delete that row.
 3. Read the current production version (`wrangler-gcp deployments list --name humanity-infrastructure`), then `./deploy.sh`.
 4. Roll back code with `wrangler-gcp rollback <previous version> --name humanity-infrastructure`. The table and its rows stay.
+
+## Monthly funding report
+
+The Worker renders the report from the optional **secret** binding `PATRON_FUNDING_REPORT`. Publication is off unless the binding holds a valid JSON object with `published` set to the boolean `true`. While off, the section explains the funding model and links to nominations. The page, public assets and Git repository contain no private snapshot.
+
+Prepare each snapshot outside the checkout in a protected local file (mode 0600). Only publish reconciled aggregates and public project names. Use these exact fields.
+
+| Field | Meaning |
+| --- | --- |
+| `published` | Boolean publication switch. The off payload can be just `{"published":false}`. |
+| `asOf` | Last reconciled UTC date in YYYY-MM-DD form. All amounts cover the calendar month through that date. |
+| `receivedCents` | Settled patron checkout receipts after refunds and before processing fees. Exclude other Stripe products, interest registrations and example splits. A net refund month can be negative. |
+| `feesCents` | Actual payment processing fees for those receipts. |
+| `paidCents` | Confirmed project transfers made during the reporting period. These can include prior reserves. |
+| `projects` | Complete reviewed set of project rows for the month, or null until publishable. Each row contains a distinct public `name`, `plannedCents` allocated from this month’s pool, and `paidCents` confirmed sent during the period. |
+
+Amounts are integer USD cents. Use null for unpublished values and zero only after reconciliation. When receipts and fees are available, the Worker computes the distributable pool as the greater of zero and receipts minus fees. It shows the unassigned balance when the project plans are complete. The confirmed paid total can be published independently or derived from a complete list of paid amounts. An empty project array reports zero transfers and zero assigned. Invalid snapshots suppress the entire meter.
+
+**Publication and withdrawal.** Run from the matching release checkout on the deploy host. For preview use synthetic data only and add `--env preview` to the secret command. To publish an authorized report, pass the private file through stdin. To turn publication off, overwrite the binding with the off payload.
+
+```sh
+/home/dev/.local/bin/wrangler-gcp secret put PATRON_FUNDING_REPORT < "$private_report_path"
+# To withdraw:
+printf '%s' '{"published":false}' | /home/dev/.local/bin/wrangler-gcp secret put PATRON_FUNDING_REPORT
+```
+
+Verify both routes after the binding change takes effect. Each should return the expected state and a `Cache-Control: no-store` header. The status check prints only a fixed state.
+
+```sh
+for url in https://patronage.humanityinfrastructure.com/ https://humanityinfrastructure.com/patrons; do
+  curl -fsS -D /dev/stderr "$url" | python3 -c 'import sys; s=sys.stdin.read(); assert "funding-report-h" in s; print("published" if "data-funding-published" in s else "off")'
+done
+```
+
+The secret is versioned with the Worker. After a rollback, recheck the publication state and reapply the off binding if needed. Switching off stops this site serving the figures on new requests. A previously public page may already have been saved by visitors. Run `node --test tests/patron-funding.test.cjs` after rebuilding to exercise publication, withdrawal, the calculation, and both routes using synthetic figures.
