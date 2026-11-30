@@ -163,6 +163,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; ma
   .split-controls .btn { margin-left: 0; }
 }
 
+.ledger-example > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 12px 0; }
+.ledger-example[open] > summary { margin-bottom: 12px; }
 .ledger-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 th, td { text-align: left; padding: 9px 6px; border-top: 1px solid var(--border); font-weight: 400; }
