@@ -7,7 +7,8 @@ def escape_js(s):
     s = s.replace('${', '\\${')
     return s
 
-with open('index.html') as f: main = f.read()
+discussion_form = Path('patrons/discussion-form.html').read_text()
+with open('index.html') as f: main = f.read().replace('<!-- discussion form -->', discussion_form)
 with open('v2.html') as f: v2 = f.read()
 with open('v3.html') as f: v3 = f.read()
 with open('classic.html') as f: classic = f.read()
@@ -88,8 +89,8 @@ const X_EMBED_JS = `{escape_js(Path('scripts/x-embed.js').read_text())}`
 const DESIGN_ASSETS = {json.dumps(designs)}
 const PATRONS_CONCEPT_LOCALVOCAL_HTML = {json.dumps(Path('patrons/concept-localvocal.html').read_text(), ensure_ascii=True)}
 const PATRONS_BEYOND_HTML = {json.dumps(Path('patrons/beyond.html').read_text(), ensure_ascii=True)}
-const PATRONS_HTML = {json.dumps(Path('patrons/index.html').read_text(), ensure_ascii=True)}
-const PATRONS_ASSETS = {json.dumps({'/patrons/' + name: [mime, Path('patrons/' + name).read_text()] for name, mime in [('styles.css', 'text/css;charset=UTF-8'), ('app.js', 'application/javascript;charset=UTF-8'), ('lab.js', 'application/javascript;charset=UTF-8'), ('concept.js', 'application/javascript;charset=UTF-8'), ('theme.js', 'application/javascript;charset=UTF-8'), ('catalog.json', 'application/json;charset=UTF-8')]}, ensure_ascii=True)}
+const PATRONS_HTML = {json.dumps(Path('patrons/index.html').read_text().replace('<!-- discussion form -->', discussion_form), ensure_ascii=True)}
+const PATRONS_ASSETS = {json.dumps({'/patrons/' + name: [mime, Path('patrons/' + name).read_text()] for name, mime in [('styles.css', 'text/css;charset=UTF-8'), ('discussion.css', 'text/css;charset=UTF-8'), ('discussion.js', 'application/javascript;charset=UTF-8'), ('dependencies.js', 'application/javascript;charset=UTF-8'), ('app.js', 'application/javascript;charset=UTF-8'), ('lab.js', 'application/javascript;charset=UTF-8'), ('concept.js', 'application/javascript;charset=UTF-8'), ('theme.js', 'application/javascript;charset=UTF-8'), ('catalog.json', 'application/json;charset=UTF-8')]}, ensure_ascii=True)}
 const LASTBOOK_HTML = {json.dumps(Path('tools/lastbook.html').read_text())}
 const MAIN_HTML = `{escape_js(main)}`
 const V2_HTML = `{escape_js(v2)}`

@@ -282,6 +282,7 @@
 </style>
 <script src="/analytics.js"></script>
 <script async src="https://analytics.ideaflow.app/ideaflow.js" onload="window.hiAnalyticsFlush && window.hiAnalyticsFlush()" data-product="humanity-infrastructure" data-respect-dnt="true" data-before-send="hiAnalyticsBeforeSend"></script>
+<link rel="stylesheet" href="/patrons/discussion.css?v=0.8.0" />
 </head>
 <body>
 <nav><div class="wrap">
@@ -293,6 +294,7 @@
     <a href="#vision">The Vision</a>
     <a href="#submit">Submit a resource</a>
     <a href="#join">Join</a>
+    <a href="#discussion">Discussion</a>
     <a href="https://patronage.humanityinfrastructure.com/">Patronage</a>
     <a class="gh" href="https://github.com/tmad4000/humanity-infrastructure" target="_blank" rel="noopener" aria-label="Humanity Infrastructure on GitHub">GitHub ↗</a>
     <label class="theme-control"><span class="sr-only">Color theme</span><select id="themeSelect" aria-label="Color theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -337,7 +339,11 @@
   <div class="section-head">
     <div class="kicker">The Premise</div>
     <h2>Imagine it were everyone's birthright to access the sum-total of human know-how.</h2>
-    <p><a href="https://docs.google.com/document/d/1-dxQdUBJ50f7qMO3lTemHEYcT7XUe4pOTgetf_KcMk0/edit">The Codex</a> is a hub of knowledge resources and open-source infrastructure — built to bring human flourishing into every person's reach. We envision something most of the developed world eventually becomes part of, to a greater or lesser degree.</p>
+    <article id="founding-note">
+      <h3>From the founding note</h3>
+      <p>Imagine having access, as a birthright, to everything people have learned how to do. That includes practical knowledge about thriving on a low budget or rebuilding a community from scratch. It also includes the craftsmanship in software. The idea behind the Codex was to bring that know-how together with open tools people could use to coordinate their work, and extend the open-source movement into everyday life.</p>
+      <p>Adapted from Jacob Cole’s <a href="https://docs.google.com/document/d/1-dxQdUBJ50f7qMO3lTemHEYcT7XUe4pOTgetf_KcMk0/edit">The Codex / Humanity Basic Infrastructure Project</a>.</p>
+    </article>
   </div>
   <div class="pillars">
     <div class="pillar"><div class="ico">📖</div><h3>Knowledge as a public good</h3><p>Survival and thriving guides, medical know-how, open curricula, role-model casting, the craftsmanship that is all software. Shouldn't software from 10 years ago be free by now?</p></div>
@@ -648,6 +654,14 @@
   </div>
 </div></section>
 
+<section id="discussion" data-discussion="site" aria-labelledby="discussion-h"><div class="wrap">
+  <div class="section-head">
+    <h2 id="discussion-h">Discuss Humanity Infrastructure</h2>
+    <p>What should belong in this commons? Share an idea or a question. For the proposed funding model, <a href="https://patronage.humanityinfrastructure.com/#proposal-discussion">join the patronage discussion</a>.</p>
+  </div>
+  <!-- discussion form -->
+</div></section>
+
 <section id="supporters"><div class="wrap">
   <div class="section-head">
     <h2>Supporters</h2>
@@ -665,7 +679,7 @@
   <div style="text-align:right">
     <a href="https://www.notion.so/jacobblog/Humanity-3-0-and-Dharmic-blueprint-314fda9cff6380bfae57ff843cce32dd" target="_blank" rel="noopener">Blueprint (Notion)</a> ·
     <a href="https://docs.google.com/document/d/1-dxQdUBJ50f7qMO3lTemHEYcT7XUe4pOTgetf_KcMk0/edit" target="_blank" rel="noopener">Master doc</a><br/>
-    <span class="ver">v0.7.3 · 2026-11-29</span>
+    <span class="ver">v0.8.0 · 2026-11-29</span>
   </div>
 </div>
   <!-- Design versions + legacy -->
@@ -1068,6 +1082,7 @@ signupForm.addEventListener('submit', async function(event) {
     }catch(e){btn.textContent='Try saving again';btn.disabled=false;mSaveFallback(ok);}
   }
 </script>
+<script src="/patrons/discussion.js?v=0.8.0" defer></script>
 <script src="/interest-ui.js" defer></script>
 </body>
 </html>

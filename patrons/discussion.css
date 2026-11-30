@@ -1,0 +1,10 @@
+.discussion-body { max-width: 64ch; }
+.discussion-body ul { list-style: none; padding: 0; }
+.discussion-body li { border-bottom: 1px solid var(--border); padding: 1em 0; overflow-wrap: anywhere; }
+.discussion-body li p { white-space: pre-wrap; }
+.discussion-body form { margin-top: 1.25rem; }
+.discussion-body label:not([hidden]) { display: block; margin: .75em 0; font-weight: 600; }
+.discussion-body textarea, .discussion-body input { display: block; width: 100%; margin-top: .35rem; padding: .7em; border: 1px solid var(--border-strong, var(--border)); border-radius: .5em; background: var(--bg); color: var(--text); font: inherit; }
+.discussion-body textarea { resize: vertical; }
+.discussion-body button { margin-top: .75em; cursor: pointer; }
+.discussion-body [role=status], .discussion-body form p { font-size: .9rem; color: var(--muted); }

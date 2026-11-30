@@ -3,7 +3,8 @@
 // newsletter table and nothing here is public. PATRON_PROJECT_IDS is generated from patrons/catalog.json.
 const PATRON_TIERS = { seed: 100, patron: 1000, custom: null };
 const PATRON_VOICE_RELATIONS = ['use', 'benefit', 'believe'];
-const PATRON_ROUTES = ['/api/patron-voice', '/api/patron-voices', '/admin/patron-voices.csv', '/admin/patron-voices/moderate', '/api/patron-interest', '/api/patron-nominate', '/api/patron-session', '/auth/ideaflow/start', '/auth/ideaflow/callback', '/auth/ideaflow/signout', '/admin/patron-interest.csv', '/admin/patron-nominations.csv'];
+const DISCUSSION_TOPICS = ['site', 'funding'];
+const PATRON_ROUTES = ['/api/discussion', '/api/patron-voice', '/api/patron-voices', '/admin/patron-voices.csv', '/admin/patron-voices/moderate', '/api/patron-interest', '/api/patron-nominate', '/api/patron-session', '/auth/ideaflow/start', '/auth/ideaflow/callback', '/auth/ideaflow/signout', '/admin/patron-interest.csv', '/admin/patron-nominations.csv'];
 const PATRON_ECOSYSTEMS = ['', 'npm', 'pypi', 'cargo', 'go', 'rubygems', 'homebrew', 'other'];
 const IDEAFLOW_ID = { authorize: 'https://id.ideaflow.app/api/auth/oauth2/authorize', token: 'https://id.ideaflow.app/api/auth/oauth2/token', userinfo: 'https://id.ideaflow.app/api/auth/oauth2/userinfo' };
 const PATRON_EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
@@ -87,6 +88,17 @@ async function handlePatron(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname;
   if (!PATRON_ROUTES.includes(path)) return null;
   try {
+    const topic = url.searchParams.get('topic');
+    if (path === '/api/discussion') {
+      if (!DISCUSSION_TOPICS.includes(topic)) return signupResponse({error: 'Unknown discussion.'}, 404);
+      if (request.method === 'GET') {
+        const approved = await env.SIGNUPS.prepare("SELECT display_name, comment, created_at FROM patron_voices WHERE project_id = ? AND comment_status = 'approved' ORDER BY created_at DESC, id DESC LIMIT 30")
+          .bind('discussion:' + topic).all();
+        return signupResponse({comments: approved.results.map(row => ({
+          name: row.display_name, text: row.comment, date: row.created_at.slice(0, 10)
+        }))});
+      }
+    }
     if (path === '/admin/patron-interest.csv') return patronCsv(request, env, 'patron_interest', ['id', 'email', 'tier', 'amount_cents', 'notify_opt_in', 'allocations', 'ideaflow_sub', 'created_at', 'updated_at', 'source_page'], 'hi-patron-interest.csv');
     if (path === '/admin/patron-voices.csv') return patronCsv(request, env, 'patron_voices', ['id', 'project_id', 'relation', 'comment', 'display_name', 'comment_status', 'created_at', 'updated_at'], 'hi-patron-voices.csv');
     if (path === '/admin/patron-voices/moderate') {
@@ -107,14 +119,14 @@ async function handlePatron(request, env, ctx) {
       // Worker responses are not cached at the edge by header alone, so use the Cache API: one database read per 30 seconds per location.
       const edge = typeof caches !== 'undefined' && caches.default ? caches.default : null, cacheKey = new Request(url.origin + url.pathname);
       const hit = edge ? await edge.match(cacheKey) : null; if (hit) return hit;
-      const totals = await env.SIGNUPS.prepare('SELECT project_id, relation, COUNT(*) AS n FROM patron_voices GROUP BY project_id, relation').all();
+      const totals = await env.SIGNUPS.prepare("SELECT project_id, relation, COUNT(*) AS n FROM patron_voices WHERE project_id NOT LIKE 'discussion:%' GROUP BY project_id, relation").all();
       const counts = {};
       for (const row of totals.results) {
         if (!PATRON_PROJECT_IDS.includes(row.project_id) || !PATRON_VOICE_RELATIONS.includes(row.relation)) continue;
         const entry = counts[row.project_id] || (counts[row.project_id] = { total: 0, use: 0, benefit: 0, believe: 0 });
         entry[row.relation] = row.n; entry.total += row.n;
       }
-      const approved = await env.SIGNUPS.prepare("SELECT project_id, relation, comment, display_name, updated_at FROM patron_voices WHERE comment_status = 'approved' ORDER BY updated_at DESC LIMIT 20").all();
+      const approved = await env.SIGNUPS.prepare("SELECT project_id, relation, comment, display_name, updated_at FROM patron_voices WHERE comment_status = 'approved' AND project_id NOT LIKE 'discussion:%' ORDER BY updated_at DESC LIMIT 20").all();
       const comments = approved.results.filter(row => PATRON_PROJECT_IDS.includes(row.project_id)).map(row => ({ project: row.project_id, relation: row.relation, text: row.comment, name: row.display_name, date: String(row.updated_at).slice(0, 10) }));
       const fresh = new Response(JSON.stringify({ counts, comments }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=30', 'X-Content-Type-Options': 'nosniff' } });
       if (edge) { const put = edge.put(cacheKey, fresh.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put; }
@@ -161,7 +173,7 @@ async function handlePatron(request, env, ctx) {
 
     // ---- private submissions ----
     if (request.method !== 'POST') return signupResponse({ error: 'Method not allowed' }, 405);
-    if (request.headers.get('Origin') !== url.origin) return signupResponse({ error: 'Please send this from the patrons page.' }, 403);
+    if (request.headers.get('Origin') !== url.origin) return signupResponse({ error: 'Please submit from this site.' }, 403);
     if (!env.SIGNUPS || !env.RATE_LIMIT_SALT) return signupResponse({ error: 'Temporarily unavailable.' }, 503);
     const { data, error } = await patronReadJson(request, path === '/api/patron-nominate' ? 8192 : 4096);
     if (error) return error;
@@ -172,6 +184,18 @@ async function handlePatron(request, env, ctx) {
     const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
     const source = typeof data.source_page === 'string' ? data.source_page.slice(0, 300) : '/patrons', now = new Date().toISOString();
 
+    if (path === '/api/discussion') {
+      const comment = typeof data.comment === 'string' ? data.comment.trim() : '';
+      const name = data.name === undefined ? '' : data.name;
+      if (!comment || comment.length > 500 || typeof name !== 'string' || name.length > 60) {
+        return signupResponse({error: 'Enter a comment of up to 500 characters and a name of up to 60.'}, 400);
+      }
+      // A discussion post has its own moderation record. Its unique key is independent of the visitor.
+      const id = crypto.randomUUID();
+      await env.SIGNUPS.prepare("INSERT INTO patron_voices (id, project_id, relation, voter_hash, comment, display_name, comment_status, created_at, updated_at) VALUES (?, ?, 'believe', ?, ?, ?, 'pending', ?, ?)")
+        .bind(id, 'discussion:' + topic, id, comment, name.trim(), now, now).run();
+      return signupResponse({ok: true});
+    }
     if (path === '/api/patron-voice') {
       // One voice per project per salted address hash. Speaking again replaces the earlier voice; a new or changed
       // comment goes back to 'pending' and is not public until a person approves it.
