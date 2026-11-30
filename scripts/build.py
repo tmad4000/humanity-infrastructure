@@ -1,5 +1,6 @@
 from pathlib import Path
 import os, re, json, mimetypes
+from patron_funding import funding_html
 
 def escape_js(s):
     s = s.replace('\\', '\\\\')
@@ -20,6 +21,9 @@ for p in sorted(Path('designs').rglob('*')):
         designs['/' + p.as_posix()] = [mime, base64.b64encode(p.read_bytes()).decode()]
 
 with open('og-card.png','rb') as f: og_b64 = base64.b64encode(f.read()).decode()
+
+funding = json.loads(Path('patrons/monthly-funding.json').read_text())
+patrons_page = Path('patrons/index.html').read_text().replace('<!-- monthly-funding-report -->', funding_html(funding))
 
 worker = f"""export default {{
   async fetch(request, env, ctx) {{ return handleRequest(request, env, ctx) }}
@@ -88,7 +92,7 @@ const X_EMBED_JS = `{escape_js(Path('scripts/x-embed.js').read_text())}`
 const DESIGN_ASSETS = {json.dumps(designs)}
 const PATRONS_CONCEPT_LOCALVOCAL_HTML = {json.dumps(Path('patrons/concept-localvocal.html').read_text(), ensure_ascii=True)}
 const PATRONS_BEYOND_HTML = {json.dumps(Path('patrons/beyond.html').read_text(), ensure_ascii=True)}
-const PATRONS_HTML = {json.dumps(Path('patrons/index.html').read_text(), ensure_ascii=True)}
+const PATRONS_HTML = {json.dumps(patrons_page, ensure_ascii=True)}
 const PATRONS_ASSETS = {json.dumps({'/patrons/' + name: [mime, Path('patrons/' + name).read_text()] for name, mime in [('styles.css', 'text/css;charset=UTF-8'), ('app.js', 'application/javascript;charset=UTF-8'), ('lab.js', 'application/javascript;charset=UTF-8'), ('concept.js', 'application/javascript;charset=UTF-8'), ('theme.js', 'application/javascript;charset=UTF-8'), ('catalog.json', 'application/json;charset=UTF-8')]}, ensure_ascii=True)}
 const LASTBOOK_HTML = {json.dumps(Path('tools/lastbook.html').read_text())}
 const MAIN_HTML = `{escape_js(main)}`

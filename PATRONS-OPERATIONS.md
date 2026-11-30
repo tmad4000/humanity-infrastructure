@@ -68,3 +68,14 @@ The standard Patron links are rendered by `patronPageHtml` in `patron.js`. The t
 2. `./deploy.sh --env preview`, check `/patrons` and one synthetic `@example.com` submission, then delete that row.
 3. Read the current production version (`wrangler-gcp deployments list --name humanity-infrastructure`), then `./deploy.sh`.
 4. Roll back code with `wrangler-gcp rollback <previous version> --name humanity-infrastructure`. The table and its rows stay.
+
+## Monthly funding report
+
+The Monthly funding section renders on both patronage routes from `patrons/monthly-funding.json` at build time. Publish reviewed aggregate USD amounts only. For each new reporting month, replace the snapshot as one change, rebuild the Worker and deploy through the normal release flow. Git history retains earlier published snapshots.
+
+- `asOf` is the last reconciled UTC date, in YYYY-MM-DD form. Report calendar-month activity through that day. Before the first reconciliation, keep all fields null.
+- `receivedCents` is the total patron checkout receipts for the period after refunds and before processor fees. Use settled payments for the patron product only. Interest registrations, sample splits and other products on the merchant account do not count.
+- `plannedCents` is the approved monthly project payout budget. It may include money still awaiting assignment.
+- `paidCents` is the total confirmed transfers for the period. Publish it independently when the project detail is pending. When all project transfers are published the total must match their sum, and the build can derive it if omitted as null.
+- `projects` is the complete reviewed breakdown for the reported period. Each row has a public project `name`, `plannedCents` for the approved amount and `paidCents` for transfers confirmed by the reporting date. Add a row after verifying the project and its participation. The nomination form feeds the existing private review queue.
+- Use null for an unpublished figure or breakdown. Publish zero only after reconciliation confirms it. An empty project list explicitly reports zero transfers and no project amounts. Never add patron or banking details to the public source file.
