@@ -50,9 +50,13 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Patrons of the Commons</p>
+      <nav class="patron-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://humanityinfrastructure.com/">Humanity Infrastructure</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Patrons of the Commons</span>
+      </nav>
       <h1>A monthly pledge to the open-source commons.</h1>
-      <p class="lede">Think of an app you rely on, then the libraries that make it work. We’re building a way to support the people behind all of them with one monthly pledge. You can <a href="#nominate">suggest a project</a> and <a href="#fund">choose how you’d share your support</a>.</p>
+      <p class="lede">One pledge could support the apps you use and the libraries they depend on. In the <a href="#how">proposed model</a>, the default split follows usage. You can <a href="#fund">adjust your share</a> or <a href="#nominate">suggest a project</a>.</p>
       <div class="cta-row">
         <a class="btn primary" data-patron-checkout href="__PATRON_CHECKOUT__">Become a patron · $10/mo</a>
         <button class="btn ghost" type="button" data-join="seed">Join the $1 waitlist</button>
@@ -67,6 +71,25 @@
       </dl>
       <p class="hero-card-note">Counted on 25 Nov 2026 from the Ideaflow apps index, Humanity Infrastructure and GitHub. <a href="#catalog">See the catalog</a>.</p>
     </aside>
+  </div>
+</section>
+
+<section id="how" class="alt" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2 id="how-h">How the proposed funding model would work</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n" aria-hidden="true">1</span><h3>You pay one flat amount</h3><p>One monthly pledge could support an app, a library it depends on, and another project you want to see thrive.</p></li>
+      <li><span class="step-n" aria-hidden="true">2</span><h3>It is shared by usage</h3><p>In the proposed model, money would be divided by how much each project is actually used, from aggregate counts. Nothing is tracked per patron.</p></li>
+      <li><span class="step-n" aria-hidden="true">3</span><h3>You can overrule the numbers</h3><p>If one project matters more to you than its usage shows, move more of your own share to it. Your split, your call.</p></li>
+      <li><span class="step-n" aria-hidden="true">4</span><h3>Follow the money</h3><p>The <a href="#funding-report">monthly funding report</a> is designed to show what came in, what is available after fees, and what reached each project.</p></li>
+    </ol>
+    <div class="rule-card">
+      <h3>Who can receive money <span class="proposed">Proposed rule</span></h3>
+      <p>A project receives money when its source is public under an open license and its maintainers have agreed to take part. Today 17 of the 94 listed projects meet the license test. Most of the Ideaflow suite is free to use but not open yet, and many public repositories still need a license. The catalog shows where each one stands.</p>
+    </div>
   </div>
 </section>
 
@@ -112,7 +135,7 @@
   </div>
 </section>
 
-<section id="featured" aria-labelledby="featured-h">
+<section id="featured" aria-labelledby="featured-h" hidden>
   <div class="wrap">
     <div class="feature">
       <div class="feature-main">
@@ -148,25 +171,6 @@
     </div>
     <!-- monthly-funding-report -->
     <p class="funding-nominate">Which open-source project belongs here? <a href="#nominate">Nominate a project</a></p>
-  </div>
-</section>
-
-<section id="how" class="alt" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">How it works</p>
-      <h2 id="how-h">How the proposed funding model would work</h2>
-    </div>
-    <ol class="steps">
-      <li><span class="step-n" aria-hidden="true">1</span><h3>You pay one flat amount</h3><p>One monthly pledge could support an app, a library it depends on, and another project you want to see thrive.</p></li>
-      <li><span class="step-n" aria-hidden="true">2</span><h3>It is shared by usage</h3><p>In the proposed model, money would be divided by how much each project is actually used, from aggregate counts. Nothing is tracked per patron.</p></li>
-      <li><span class="step-n" aria-hidden="true">3</span><h3>You can overrule the numbers</h3><p>If one project matters more to you than its usage shows, move more of your own share to it. Your split, your call.</p></li>
-      <li><span class="step-n" aria-hidden="true">4</span><h3>Follow the money</h3><p>The <a href="#funding-report">monthly funding report</a> is designed to show what came in, what is available after fees, and what reached each project.</p></li>
-    </ol>
-    <div class="rule-card">
-      <h3>Who can receive money <span class="proposed">Proposed rule</span></h3>
-      <p>A project receives money when its source is public under an open license and its maintainers have agreed to take part. Today 17 of the 94 listed projects meet the license test. Most of the Ideaflow suite is free to use but not open yet, and many public repositories still need a license. The catalog shows where each one stands.</p>
-    </div>
   </div>
 </section>
 
@@ -550,7 +554,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons · v0.7.1. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons · v0.7.2. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
