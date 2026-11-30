@@ -215,14 +215,14 @@
       var folded = !query && !idFilter && !expanded[g] && all.length > FOLD;
       (folded ? all.slice(0, FOLD) : all).forEach(function (e) {
         var li = el('li'), head = el('div');
-        var a = el('a', 'cat-name', e.name); a.href = e.link; a.rel = 'noopener'; head.appendChild(a);
+        var a = el('a', 'cat-name', e.name); a.href = e.link; a.target = '_blank'; a.rel = 'noopener'; head.appendChild(a);
         if (e.thirdParty) head.appendChild(el('span', 'cat-maker', 'by ' + e.maker));
         else if (e.stage) head.appendChild(el('span', 'cat-maker', e.stage));
         li.appendChild(head);
         var meta = el('div', 'cat-meta');
         meta.appendChild(el('span', 'pill s-' + e.status, LABEL[e.status] || e.status));
         if (e.license !== 'Source not public' && e.license !== 'No license file') meta.appendChild(el('span', 'cat-lic', e.license));
-        if (e.repo && e.repo !== e.link) { var s = el('a', 'cat-src', 'Source'); s.href = e.repo; s.rel = 'noopener'; s.setAttribute('aria-label', 'Source for ' + e.name); meta.appendChild(s); }
+        if (e.repo && e.repo !== e.link) { var s = el('a', 'cat-src', 'Source'); s.href = e.repo; s.target = '_blank'; s.rel = 'noopener'; s.setAttribute('aria-label', 'Source for ' + e.name); meta.appendChild(s); }
         li.appendChild(meta);
         li.appendChild(el('p', 'cat-line', e.line));
         if (e.note) li.appendChild(el('p', 'cat-note', e.note));
