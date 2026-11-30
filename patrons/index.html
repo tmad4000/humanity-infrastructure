@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://patronage.humanityinfrastructure.com/" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
 <script src="/patrons/theme.js"></script>
-<link rel="stylesheet" href="/patrons/styles.css?v=0.8.0" />
+<link rel="stylesheet" href="/patrons/styles.css?v=0.8.1" />
 <link rel="stylesheet" href="/patrons/discussion.css?v=0.8.0" />
 </head>
 <body>
@@ -64,14 +64,12 @@
       </div>
       <p class="fineprint">Today’s checkout is a $10 monthly software subscription billed by Ideaflow. Project payouts are planned. For cancellation or billing help, email <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a>. <a href="#privacy">What we store</a>.</p>
     </div>
-    <aside class="hero-card" aria-label="What is in the catalog today">
-      <dl class="stats">
-        <div><dt>Projects listed</dt><dd id="stat-featured">94</dd></div>
-        <div><dt>Open-licensed today</dt><dd id="stat-open">17</dd></div>
-        <div><dt>Public repositories</dt><dd id="stat-repos">223</dd></div>
-      </dl>
-      <p class="hero-card-note">Counted on 25 Nov 2026 from the Ideaflow apps index, Humanity Infrastructure and GitHub. <a href="#catalog">See the catalog</a>.</p>
-    </aside>
+    <figure id="guiding-philosophy" class="philosophy-quote">
+      <blockquote>
+        <p>“What kind of economy feels good to take part in when your heart is wide open? A request for money can make you pull back. I think of the gift culture at Burning Man, where it feels natural to say, ‘You made something that helped me. What would help you?’”</p>
+      </blockquote>
+      <figcaption>Jacob Cole · <a href="#original-prompt">The original patronage idea</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -94,7 +92,7 @@
     </div>
     <details id="original-prompt" class="patron-disclosure origin-note">
       <summary>The original patronage idea, in Jacob’s words</summary>
-      <p class="fineprint">Lightly edited excerpts from the prompt Jacob Cole gave the page builder and a follow-up message, November 2026.</p>
+      <p class="fineprint">Lightly edited excerpts from the prompt Jacob Cole gave the page builder and a follow-up message, November 2026. <a href="#guiding-philosophy">Jacob’s later reflection on giving</a> opens this page.</p>
       <blockquote>
         <p>I think open source is actually a feature because customizability is a huge benefit.</p>
         <p>The idea I have is a single fixed patronage subscription for $10 a month for literally all of the free software in the world that you use. It would reward different pieces of software depending on relative usage by default. But you could decide more of it should go to one project if you genuinely find it more useful than the metrics show.</p>
@@ -390,6 +388,15 @@
       <h2 id="catalog-h">Projects in the catalog</h2>
       <p>This first catalog draws on Ideaflow, Humanity Infrastructure and Jacob Cole’s public repositories. <a href="#nominate">Nominate any open-source project</a> you rely on. We ask maintainers before offering money in their name.</p>
     </div>
+    <details class="patron-disclosure catalog-stats">
+      <summary>Catalog counts and sources</summary>
+      <dl class="stats">
+        <div><dt>Projects listed</dt><dd id="stat-featured">94</dd></div>
+        <div><dt>Open-licensed today</dt><dd id="stat-open">17</dd></div>
+        <div><dt>Public repositories</dt><dd id="stat-repos">223</dd></div>
+      </dl>
+      <p class="hero-card-note">Counted on 25 Nov 2026 from the Ideaflow apps index, Humanity Infrastructure and GitHub.</p>
+    </details>
     <div class="catalog-tools">
       <div class="chips" role="group" aria-label="Filter by source status">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
@@ -624,7 +631,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons · v0.8.0. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons · v0.8.1. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
