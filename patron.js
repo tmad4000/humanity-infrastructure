@@ -1,7 +1,7 @@
 // Private patron routes: saved places (with an optional per-project split), software nominations
 // and optional Ideaflow ID sign-in. No payment is taken, no mail is sent, nothing is written to the
 // newsletter table and nothing here is public. PATRON_PROJECT_IDS is generated from patrons/catalog.json.
-const PATRON_TIERS = { seed: 100, supporter: 300, patron: 1000, custom: null };
+const PATRON_TIERS = { seed: 100, patron: 1000, custom: null };
 const PATRON_VOICE_RELATIONS = ['use', 'benefit', 'believe'];
 const PATRON_ROUTES = ['/api/patron-voice', '/api/patron-voices', '/admin/patron-voices.csv', '/admin/patron-voices/moderate', '/api/patron-interest', '/api/patron-nominate', '/api/patron-session', '/auth/ideaflow/start', '/auth/ideaflow/callback', '/auth/ideaflow/signout', '/admin/patron-interest.csv', '/admin/patron-nominations.csv'];
 const PATRON_ECOSYSTEMS = ['', 'npm', 'pypi', 'cargo', 'go', 'rubygems', 'homebrew', 'other'];

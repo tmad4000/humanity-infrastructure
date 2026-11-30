@@ -187,7 +187,10 @@ test('twelve attempts per hashed address per hour, separate from the newsletter 
 });
 test('owner export needs the bearer token and neutralises spreadsheet formulas',async t=>{
  const f=fixture(t);
- await f.post({email:'=cmd@example.com',tier:'supporter',notify:true});
+ assert.equal((await f.post({email:'=cmd@example.com',tier:'supporter',notify:true})).status,400);
+ await f.post({email:'=cmd@example.com',tier:'seed',notify:true});
+ // Existing rows retain their original tier in exports after the offer is retired.
+ await f.db.prepare("UPDATE patron_interest SET tier='supporter', amount_cents=300 WHERE email=?").bind('=cmd@example.com').run();
  assert.equal((await f.get('/admin/patron-interest.csv')).status,401);
  assert.equal((await f.get('/admin/patron-interest.csv?token=test-secret')).status,401);
  const ok=await f.get('/admin/patron-interest.csv',{Authorization:'Bearer test-secret'});
