@@ -1,6 +1,7 @@
 from pathlib import Path
 from chat_sources import HOME, PATRONS, build_sources
 import os, re, json, mimetypes
+from urllib.parse import urlencode
 
 def escape_js(s):
     s = s.replace('\\', '\\\\')
@@ -11,7 +12,11 @@ def escape_js(s):
 def with_chat(html, page):
     tags = ('<link rel="stylesheet" href="/site-chat/launcher.css">' +
             '<script defer src="/site-chat/launcher.js" data-page="' + page + '"></script>')
-    return html.replace('</head>', tags + '</head>', 1)
+    link = ('<a id="hi-footer-feedback" href="/feedback#' + urlencode({'page': page}) +
+            '" target="_blank" rel="noopener">Give feedback</a>')
+    closing = '</footer>' if '</footer>' in html else '</body>'
+    before, marker, after = html.rpartition(closing)
+    return (before + link + marker + after).replace('</head>', tags + '</head>', 1)
 
 discussion_form = Path('patrons/discussion-form.html').read_text()
 with open('index.html') as f: main = with_chat(f.read().replace('<!-- discussion form -->', discussion_form), HOME)
@@ -36,6 +41,10 @@ async function handleRequest(request, env, ctx) {{
   const url = new URL(request.url)
   const path = url.pathname
   if (path === '/api/site-chat') return siteChat(request, env)
+  if (path === '/feedback' || path === '/feedback/') return new Response(FEEDBACK_HTML, {{headers: {{
+    'Content-Type':'text/html;charset=UTF-8','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
+    'Content-Security-Policy':"default-src 'self'; script-src 'self' https://worldissuetracker.com/widget/; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.worldissuetracker.com https://worldissuetracker.com/widget/; img-src 'self' data: blob: https://api.worldissuetracker.com; media-src blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }}}})
   if (Object.hasOwn(CHAT_ASSETS, path)) {{
     const [type,body] = CHAT_ASSETS[path]
     return new Response(body, {{headers: {{'Content-Type':type+';charset=UTF-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'"}}}})
@@ -95,6 +104,7 @@ async function handleRequest(request, env, ctx) {{
   return new Response(MAIN_HTML, {{ headers: {{ 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app; frame-src " + url.origin + "/site-chat/panel; object-src 'none'; base-uri 'self'" }} }})
 }}
 
+const FEEDBACK_HTML = {json.dumps(Path('site-chat/feedback.html').read_text())}
 const ANALYTICS_JS = `{escape_js(Path('analytics.js').read_text())}`
 const X_EMBED_JS = `{escape_js(Path('scripts/x-embed.js').read_text())}`
 const DESIGN_ASSETS = {json.dumps(designs)}
@@ -116,6 +126,7 @@ interest_ui = Path('interest-ui.js').read_text().replace('__INTEREST_ITEMS__', j
 patron_ids = [e['id'] for e in json.loads(Path('patrons/catalog.json').read_text())['entries'] if e['tier'] == 'featured']
 worker = 'const PATRON_PROJECT_IDS = ' + json.dumps(patron_ids) + ';\nconst INTEREST_ITEMS = ' + json.dumps(items, ensure_ascii=True) + ';\n' + Path('welcome.js').read_text() + '\n' + Path('signup.js').read_text() + '\n' + Path('interest.js').read_text() + '\n' + Path('patron-funding.js').read_text() + '\n' + Path('patron.js').read_text() + '\n' + worker + '\nconst INTEREST_UI = ' + json.dumps(interest_ui, ensure_ascii=True) + ';\n'
 chat_files = [('panel.html', 'text/html'), ('panel.js', 'application/javascript'), ('panel.css', 'text/css'),
+              ('feedback.js', 'application/javascript'), ('feedback.css', 'text/css'),
               ('launcher.js', 'application/javascript'), ('launcher.css', 'text/css')]
 chat_assets = {'/site-chat/' + ('panel' if name == 'panel.html' else name):
                [mime, Path('site-chat', name).read_text()] for name, mime in chat_files}

@@ -1,0 +1,7 @@
+:root {color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;color:light-dark(#19362a,#e7f0e9);background:light-dark(#f6f8f2,#16231d)}
+main {max-width:32rem;margin:clamp(2rem,10vh,7rem) auto;padding:0 1.5rem}
+@media(min-width:900px){main{margin-left:max(5vw,calc(50vw - 32rem));max-width:min(32rem,40vw)}}
+nav {font-size:.85rem} h1 {font:normal clamp(2.2rem,5vw,4rem)/1.1 Georgia,serif;margin:2rem 0 1rem}
+a,summary {color:light-dark(#286447,#b3dfc2);text-underline-offset:.18em} summary,button {cursor:pointer}
+button{font:inherit;background:light-dark(#24513b,#b3dfc2);color:light-dark(white,#163321);border:0;border-radius:.4rem;padding:.55rem 1rem}
+#draft-copy{white-space:pre-wrap;overflow-wrap:anywhere} details{margin:1rem 0}

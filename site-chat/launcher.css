@@ -21,3 +21,6 @@
   #hi-chat-launcher { min-height:40px; font-size:13px; }
 }
 @media print { #hi-chat-launcher, #hi-chat-sidebar {display:none;} }
+
+#hi-footer-feedback {display:inline-block;position:static;margin:.65rem 1rem;color:inherit;font:500 14px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.18em}
+body > #hi-footer-feedback {margin:1rem 1.5rem 4.5rem}

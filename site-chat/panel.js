@@ -17,6 +17,11 @@
     link.textContent = label || source.title; link.href = source.url; link.target = '_blank'; link.rel = 'noopener';
     return link;
   }
+  function feedbackUrl(source,draft) {
+    const params = new URLSearchParams({page:source});
+    if (draft) params.set('draft',draft);
+    return '/feedback#' + params;
+  }
   function show(turn) {
     const item = document.createElement('article'), name = document.createElement('strong'), copy = document.createElement('p');
     const isUser = turn.role === 'user', sources = Array.isArray(turn.sources) ? turn.sources : [];
@@ -30,6 +35,13 @@
       if (sources[n]) { cited.add(n); copy.append(sourceLink(sources[n],part)); }
     }
     item.append(name,copy);
+    if (!isUser && turn.action === 'open_feedback') {
+      const link = document.createElement('a');
+      link.href = feedbackUrl(turn.page || page,turn.draft);
+      link.textContent = 'Review and send feedback';
+      link.target = '_blank'; link.rel = 'noopener';
+      item.append(link);
+    }
     if (sources.length) {
       const links = document.createElement('div');
       links.className = 'sources'; links.setAttribute('aria-label','Related website pages');
@@ -48,6 +60,7 @@
   window.addEventListener('message',e => {
     if (e.source !== parent || e.origin !== location.origin || e.data?.type !== 'hi-chat-open') return;
     page = e.data.page;
+    $('feedback').href = feedbackUrl(page);
     if (['light','dark'].includes(e.data.theme)) document.documentElement.dataset.theme = e.data.theme;
     (matchMedia('(pointer:coarse)').matches ? $('close') : input).focus();
   });
@@ -68,7 +81,7 @@
         body:JSON.stringify({question,history,page}),signal:AbortSignal.timeout(45000)});
       const data = await response.json();
       if (!response.ok || !data.answer) throw Error(data.error || 'The guide could not answer just now.');
-      const reply = {role:'assistant',content:data.answer,sources:data.sources};
+      const reply = {role:'assistant',content:data.answer,sources:data.sources,action:data.action,draft:data.draft,page};
       turns.push(user,reply); turns = turns.slice(-24); save(); show(reply);
       status.textContent = '';
     } catch (err) {

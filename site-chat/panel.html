@@ -2,9 +2,9 @@
 <title>Chat with this website · Humanity Infrastructure</title><link rel="stylesheet" href="/site-chat/panel.css"></head>
 <body>
 <header><div><p>Humanity Infrastructure</p><h1>Chat with this website</h1></div><button id="close" type="button" aria-label="Collapse chat" title="Collapse chat">×</button></header>
-<main id="feed"><div id="welcome"><h2>What would you like to know?</h2><p>Ask about the tools, the people building them, or how patronage works.</p>
+<main id="feed"><div id="welcome"><h2>What would you like to know?</h2><p>Ask about the tools, the people building them, or how patronage works. You can also leave feedback here.</p>
 <div id="starters"><button type="button">How can I get my tool funded?</button><button type="button">What can I use offline?</button></div></div>
 <div id="turns" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div><p id="status" role="status"></p></main>
 <footer><form><label for="question">Your question</label><div class="composer"><textarea rows="2" id="question" maxlength="700" placeholder="Ask about this website…" required></textarea><button type="submit" id="send" aria-label="Send question" title="Send question">↑</button></div></form>
-<div class="footnote"><span>Cloudflare AI processes messages.</span><button id="clear" type="button" hidden>Clear chat</button></div></footer>
+<div class="footnote"><a id="feedback" href="/feedback" target="_blank" rel="noopener">Give feedback</a><span>Cloudflare AI processes messages.</span><button id="clear" type="button" hidden>Clear chat</button></div></footer>
 <script src="/site-chat/panel.js" defer></script></body></html>
