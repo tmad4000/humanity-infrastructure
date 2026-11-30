@@ -90,6 +90,11 @@ section.alt { background: var(--bg-soft); border-block: 1px solid var(--border);
 .lede { color: var(--muted); font-size: 1.14rem; margin-top: 20px; max-width: 34em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .cta-row.center { justify-content: center; }
+.philosophy-quote { margin: 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); }
+.philosophy-quote blockquote { margin: 0; font: 1.25rem/1.5 Georgia, serif; }
+.philosophy-quote figcaption { margin-top: .85rem; color: var(--muted); font-size: .88rem; }
+.catalog-stats { max-width: 36rem; margin-bottom: 1.25rem; }
+.catalog-stats .stats { margin-top: .8rem; }
 .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
 .stats { display: grid; gap: 16px; }
 .stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
