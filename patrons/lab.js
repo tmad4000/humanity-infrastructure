@@ -203,7 +203,7 @@
       var lab = el('label', null, p.name); lab.htmlFor = id; li.appendChild(box); li.appendChild(lab);
       li.appendChild(el('span', 'scan-eco', ECO[p.ecosystem]));
       if (hit) li.appendChild(el('span', 'pill s-open', 'In the catalog'));
-      var a = el('a', 'cat-src', 'Registry'); a.href = (p.cask ? CASK : REG[p.ecosystem]) + encodeURIComponent(p.name).replace(/%2F/g, '/').replace(/%40/g, '@'); a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', p.name + ' on ' + ECO[p.ecosystem]); li.appendChild(a);
+      var a = el('a', 'cat-src', 'Registry'); a.href = (p.cask ? CASK : REG[p.ecosystem]) + encodeURIComponent(p.name).replace(/%2F/g, '/').replace(/%40/g, '@'); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', p.name + ' on ' + ECO[p.ecosystem]); li.appendChild(a);
       box.addEventListener('change', function () { var n = $$('input:checked', scanOut).length; scanSend.disabled = !n || n > 30; scanSend.textContent = n ? 'Nominate ' + n + ' selected' : 'Nominate selected'; if (n > 30) say(scanStatus, 'Choose up to 30 at a time.', true); });
       scanOut.appendChild(li);
     });
