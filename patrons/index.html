@@ -108,13 +108,6 @@
         <ul><li>Your own split across projects</li><li>Patron badge</li><li>Billed yearly ($12), so card fees stay small</li></ul>
         <button class="btn ghost block" type="button" data-join="seed">Join the $1 waitlist</button>
       </article>
-      <article class="tier">
-        <h3>Supporter</h3>
-        <p class="price"><span class="amt">$3</span><span class="per">/ month</span></p>
-        <p class="tier-line">A coffee a month for the tools you open every day.</p>
-        <ul><li>Your own split across projects</li><li>Patron badge</li><li>Monthly or yearly</li></ul>
-        <button class="btn ghost block" type="button" data-join="supporter">Join the $3 waitlist</button>
-      </article>
       <article class="tier featured">
         <p class="tag">The standard</p>
         <h3>Patron of the Commons</h3>
@@ -189,7 +182,6 @@
         <fieldset class="seg">
           <legend>Monthly amount</legend>
           <label><input type="radio" name="amt" value="1" /><span>$1</span></label>
-          <label><input type="radio" name="amt" value="3" /><span>$3</span></label>
           <label><input type="radio" name="amt" value="10" checked /><span>$10</span></label>
           <label><input type="radio" name="amt" value="25" /><span>$25</span></label>
         </fieldset>
@@ -256,16 +248,16 @@
           <caption class="sr-only">Example monthly ledger</caption>
           <thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
           <tbody>
-            <tr><th scope="row">In: 154 patrons (84 at $10, 30 at $3, 40 at $1)</th><td class="num">$970.00</td><td class="num"></td></tr>
-            <tr><th scope="row">Card processing fees</th><td class="num">−$74.33</td><td class="num"></td></tr>
-            <tr class="total"><th scope="row">Paid out to projects</th><td class="num">$895.67</td><td class="num">100%</td></tr>
-            <tr><th scope="row">VLC</th><td class="num">$358.27</td><td class="num">40%</td></tr>
-            <tr><th scope="row">FFmpeg</th><td class="num">$179.13</td><td class="num">20%</td></tr>
-            <tr><th scope="row">curl</th><td class="num">$107.48</td><td class="num">12%</td></tr>
-            <tr><th scope="row">libpng</th><td class="num">$89.57</td><td class="num">10%</td></tr>
-            <tr><th scope="row">Git</th><td class="num">$71.65</td><td class="num">8%</td></tr>
-            <tr><th scope="row">LibreOffice</th><td class="num">$53.74</td><td class="num">6%</td></tr>
-            <tr><th scope="row">All other projects</th><td class="num">$35.83</td><td class="num">4%</td></tr>
+            <tr><th scope="row">100 patrons at $10 each</th><td class="num">$1,000.00</td><td class="num"></td></tr>
+            <tr><th scope="row">Card processing fees</th><td class="num">−$59.00</td><td class="num"></td></tr>
+            <tr class="total"><th scope="row">Paid out to projects</th><td class="num">$941.00</td><td class="num">100%</td></tr>
+            <tr><th scope="row">VLC</th><td class="num">$376.40</td><td class="num">40%</td></tr>
+            <tr><th scope="row">FFmpeg</th><td class="num">$188.20</td><td class="num">20%</td></tr>
+            <tr><th scope="row">curl</th><td class="num">$112.92</td><td class="num">12%</td></tr>
+            <tr><th scope="row">libpng</th><td class="num">$94.10</td><td class="num">10%</td></tr>
+            <tr><th scope="row">Git</th><td class="num">$75.28</td><td class="num">8%</td></tr>
+            <tr><th scope="row">LibreOffice</th><td class="num">$56.46</td><td class="num">6%</td></tr>
+            <tr><th scope="row">All other projects</th><td class="num">$37.64</td><td class="num">4%</td></tr>
           </tbody>
         </table>
       </div>
@@ -554,7 +546,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>Humanity Infrastructure · Patrons of the Commons · v0.7.2. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
+    <p>Humanity Infrastructure · Patrons of the Commons · v0.7.3. <a href="https://patronage.humanityinfrastructure.com/beyond">Beyond software</a> · <a href="#privacy">Privacy</a> · Contact <a href="mailto:jacob@ideaflow.io">jacob@ideaflow.io</a></p>
     <p><a href="https://humanityinfrastructure.com/">humanityinfrastructure.com</a> · <a href="https://index.ideaflow.app/">Ideaflow apps index</a> · Supported by Ideaflow, the maintainer's company.</p>
   </div>
 </footer>
@@ -570,7 +562,6 @@
     <fieldset class="tier-pick">
       <legend>Level</legend>
       <label><input type="radio" name="tier" value="seed" checked /><span><b>$1</b> Seed</span></label>
-      <label><input type="radio" name="tier" value="supporter" /><span><b>$3</b> Supporter</span></label>
       <label><input type="radio" name="tier" value="custom" /><span><b>Other</b> amount</span></label>
     </fieldset>
     <div class="field" id="amount-field" hidden>

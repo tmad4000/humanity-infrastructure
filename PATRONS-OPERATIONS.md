@@ -14,7 +14,7 @@
 
 ## What is stored
 
-One row per email in D1 table `patron_interest`: email, level (`seed`, `supporter`, `patron`, `custom`), amount in cents, whether the person asked to be told when patronage opens, created/updated times, and the page path. A repeat submission updates the level. Responses are identical for new and repeat emails.
+One row per email in D1 table `patron_interest`: email, level (`seed`, `patron`, `custom`, or the retired `supporter` on historical rows), amount in cents, whether the person asked to be told when patronage opens, created/updated times, and the page path. A repeat submission updates the level. Responses are identical for new and repeat emails.
 
 Nothing is written to `signups`, so saving a place never joins the newsletter, never triggers the welcome mail and is not seen by the signup notifier. No mail is sent by this feature. No third-party form service is used; the only processor is Cloudflare, which hosts the Worker and D1.
 

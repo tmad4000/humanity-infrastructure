@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var TIERS = { seed: { usd: 1, name: 'Seed' }, supporter: { usd: 3, name: 'Supporter' }, patron: { usd: 10, name: 'Patron' }, custom: { usd: null, name: 'your amount' } };
+  var TIERS = { seed: { usd: 1, name: 'Seed' }, patron: { usd: 10, name: 'Patron' }, custom: { usd: null, name: 'your amount' } };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -54,7 +54,8 @@
   });
   $('#dlg-privacy').addEventListener('click', function () { var d = $('#privacy'); if (d) d.open = true; closeJoin(); });
   // Deep link: /#join or /#join-seed opens the form, so other pages can link straight to it.
-  var deep = /^#join(?:-(seed|supporter|patron|custom))?$/.exec(location.hash);
+  if (location.hash === '#join-supporter') location.replace('#tiers');
+  var deep = /^#join(?:-(seed|patron|custom))?$/.exec(location.hash);
   if (deep) openJoin(deep[1] || 'patron', null);
 
   form.addEventListener('submit', function (e) {
