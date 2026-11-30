@@ -996,6 +996,7 @@ const MAIN_HTML = `<!DOCTYPE html>
   <p class="sub">“Building tools for the well-intended.” This is how we coordinate as a superorganism.</p>
   <div class="btns">
     <a class="btn primary" href="#tools">Explore the tools →</a>
+    <a class="btn ghost" href="#get-funded">Get funded →</a>
     <a class="btn ghost" href="https://patronage.humanityinfrastructure.com/">Patrons of the Commons →</a>
     <button class="btn ghost" onclick="openContribute()" style="cursor:pointer;font-size:inherit">Find your contribution →</button>
   </div>
@@ -1149,6 +1150,19 @@ const MAIN_HTML = `<!DOCTYPE html>
       </details>
       <div class="resource-actions"></div>
     </article>
+  </div>
+</div></section>
+
+<section id="get-funded" aria-labelledby="get-funded-title"><div class="wrap">
+  <div class="cta-band">
+    <h2 id="get-funded-title">Get funded</h2>
+    <p>You’ve made a tool you want to put in everyone’s hands. You’d also like to earn enough from it to keep working on it. How do you do both?</p>
+    <p>One option is to release it under an open license and tell people what their support would make possible. Maybe two days of paid maintenance a month would let you keep it running on older phones. You could also offer paid hosting or hands-on help to people who want it.</p>
+    <p>With Patrons of the Commons, someone could make one monthly pledge for the open software they use and direct a share to your tool. Project payouts are still proposed. You can nominate your tool now and tell us who it helps, what you need, and what’s already covered.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://patronage.humanityinfrastructure.com/#nominate" target="_blank" rel="noopener">Nominate your tool →</a>
+      <a class="btn ghost" href="https://patronage.humanityinfrastructure.com/#funding-proposal" target="_blank" rel="noopener">Read the funding proposal →</a>
+    </div>
   </div>
 </div></section>
 
@@ -1376,7 +1390,7 @@ const MAIN_HTML = `<!DOCTYPE html>
   <div style="text-align:right">
     <a href="https://www.notion.so/jacobblog/Humanity-3-0-and-Dharmic-blueprint-314fda9cff6380bfae57ff843cce32dd" target="_blank" rel="noopener">Blueprint (Notion)</a> ·
     <a href="https://docs.google.com/document/d/1-dxQdUBJ50f7qMO3lTemHEYcT7XUe4pOTgetf_KcMk0/edit" target="_blank" rel="noopener">Master doc</a><br/>
-    <span class="ver">v0.8.0 · 2026-11-29</span>
+    <span class="ver">v0.8.5 · 2026-11-29</span>
   </div>
 </div>
   <!-- Design versions + legacy -->
