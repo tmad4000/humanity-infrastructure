@@ -741,10 +741,12 @@ const MAIN_HTML = `<!DOCTYPE html>
   }
   [data-theme="light"]{
     --bg:#f7f8fa; --bg-soft:#eef1f6; --card:#ffffff; --card-hover:#f3f6fb;
-    --text:#16202e; --muted:#566074; --faint:#8a93a6;
-    --accent:#0f9d72; --accent-2:#3a64d8; --accent-warm:#c98415;
-    --border:rgba(10,20,40,.10); --border-strong:rgba(10,20,40,.18);
+    --text:#16202e; --muted:#566074; --faint:#616a7e;
+    /* Same brand hues as dark, deepened so text and buttons meet WCAG AA on light surfaces. */
+    --accent:#0a7a57; --accent-strong:#086547; --accent-2:#3a64d8; --accent-warm:#96590a;
+    --border:rgba(10,20,40,.10); --border-strong:rgba(10,20,40,.18); --field-border:#8a93a6;
     --shadow:0 1px 2px rgba(20,30,50,.06),0 10px 34px rgba(20,30,50,.10);
+    --shadow-xs:0 1px 2px rgba(16,24,40,.06); --shadow-lift:0 1px 2px rgba(16,24,40,.06),0 6px 16px rgba(16,24,40,.10);
   }
   aside.tweet-spotlight{padding:32px 0 36px}
   .conversation .tweet-card{margin:0 auto;width:100%;max-width:660px;padding:16px 18px;border:1px solid var(--border-strong);border-radius:14px;background:var(--card);color:var(--text);text-align:left;box-sizing:border-box;position:relative;transition:border-color .15s,background-color .15s}
@@ -789,7 +791,7 @@ const MAIN_HTML = `<!DOCTYPE html>
   .theme-control select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media(max-width:600px){nav .wrap{gap:8px;padding:0 12px}.brand{font-size:.82rem;gap:5px}.brand span:not(.logo){display:none}.nav-links{gap:8px}.nav-links a.gh{font-size:.8rem}}
-  @media(max-width:1040px){.nav-links a:not(.cta):not(.gh){display:none}}
+  @media(max-width:1100px){.nav-links a:not(.cta):not(.gh){display:none}}
 
   /* hero */
   header.hero{padding:88px 0 56px;text-align:center}
@@ -977,6 +979,41 @@ const MAIN_HTML = `<!DOCTYPE html>
   .letter-invite{width:100%;margin:8px 0}.letter-invite button,.signup-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
   #letter-context-links:empty{display:none}
   .signal-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.signal-actions .btn{font-size:.8rem;padding:7px 10px;cursor:pointer;font-family:inherit}.signal-count{font-size:.78rem;color:var(--muted);width:100%}.signal-dialog[hidden]{display:none}
+  /* Keyboard focus: one visible ring everywhere, in both themes. */
+  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a:focus-visible{border-radius:3px}
+  /* Desktop nav: keep the brand on one line beside the full link row (both themes). */
+  .brand{white-space:nowrap;flex:none}
+  @media(min-width:1101px){.nav-links{gap:16px}.brand span:not(.logo){display:none}}
+  .btn:focus-visible{border-radius:12px}.chip:focus-visible{border-radius:999px}
+  .m-field input:focus-visible,.m-field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Light theme: solid accent buttons, quiet elevation, light-tuned tints and overlays. Dark is untouched. */
+  [data-theme="light"] body{background-image:radial-gradient(900px 500px at 80% -10%,rgba(58,100,216,.06),transparent 60%),radial-gradient(800px 500px at 0% 0%,rgba(10,122,87,.04),transparent 55%)}
+  [data-theme="light"] .btn{box-shadow:var(--shadow-xs);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,border-color .12s ease}
+  [data-theme="light"] .btn:hover{box-shadow:var(--shadow-lift)}
+  [data-theme="light"] .btn.primary,[data-theme="light"] .m-submit{background:var(--accent);color:#fff}
+  [data-theme="light"] .btn.primary:hover,[data-theme="light"] .m-submit:hover:not(:disabled){background:var(--accent-strong);opacity:1}
+  [data-theme="light"] .btn.ghost:hover{border-color:rgba(10,20,40,.28)}
+  [data-theme="light"] .pillar,[data-theme="light"] .bcard,[data-theme="light"] .lcol,[data-theme="light"] .card:not(.resource-row),[data-theme="light"] .conversation .tweet-card,[data-theme="light"] .chip{box-shadow:var(--shadow-xs)}
+  [data-theme="light"] .card:not(.resource-row):hover{box-shadow:var(--shadow)}
+  [data-theme="light"] .eyebrow{background:var(--card)}
+  [data-theme="light"] .tag.live{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+  [data-theme="light"] .tag.build{background:color-mix(in srgb,var(--accent-warm) 8%,transparent);border-color:color-mix(in srgb,var(--accent-warm) 30%,transparent)}
+  [data-theme="light"] .tag.idea{background:color-mix(in srgb,var(--accent-2) 8%,transparent);border-color:color-mix(in srgb,var(--accent-2) 30%,transparent)}
+  [data-theme="light"] .badges li.open{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+  [data-theme="light"] .cta-band{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 7%,var(--card)),color-mix(in srgb,var(--accent-2) 7%,var(--card)));box-shadow:var(--shadow-xs)}
+  [data-theme="light"] .theme-control select,[data-theme="light"] .m-field input,[data-theme="light"] .m-field textarea,[data-theme="light"] .letter input:not([type=checkbox]),[data-theme="light"] .letter textarea,[data-theme="light"] .discussion-body textarea,[data-theme="light"] .discussion-body input{background:var(--card);border-color:var(--field-border)}
+  [data-theme="light"] .m-field input:focus,[data-theme="light"] .m-field textarea:focus{border-color:var(--accent)}
+  [data-theme="light"] .modal-overlay{background:rgba(15,23,42,.45)}
+  [data-theme="light"] .letter::backdrop{background:rgba(15,23,42,.45)}
+  [data-theme="light"] .modal-box{background:var(--card);box-shadow:0 24px 60px rgba(16,24,40,.22)}
+  [data-theme="light"] .letter{background:var(--card);box-shadow:0 24px 60px rgba(16,24,40,.22)}
+  [data-theme="light"] .m-profile,[data-theme="light"] .m-match{background:var(--bg)}
+  [data-theme="light"] #hi-chat-launcher{background:var(--card);color:var(--text);border-color:var(--border-strong);box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.14)}
+  [data-theme="light"] #hi-chat-launcher::before{border-color:var(--accent)}
+  [data-theme="light"] #hi-chat-launcher:hover{background:var(--card-hover)}
+  [data-theme="light"] #hi-chat-launcher:focus-visible{outline-color:var(--accent)}
 </style>
 <script src="/analytics.js"></script>
 <script async src="https://analytics.ideaflow.app/ideaflow.js" onload="window.hiAnalyticsFlush && window.hiAnalyticsFlush()" data-product="humanity-infrastructure" data-respect-dnt="true" data-before-send="hiAnalyticsBeforeSend"></script>
