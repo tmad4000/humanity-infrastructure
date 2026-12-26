@@ -274,6 +274,12 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'hi-worker-')),'worker.mjs');fs.writeFileSync(tmp,worker);t.after(()=>fs.rmSync(path.dirname(tmp),{recursive:true,force:true}));
  const mod=await import(tmp),hit=async u=>mod.default.fetch(new Request(u),{}, {});
  const live=await (await hit('https://patronage.humanityinfrastructure.com/')).text();
+ assert.ok(live.includes('href="https://patronage.humanityinfrastructure.com/beyond#renewable-prizes"'));
+ const beyond = await (await hit('https://patronage.humanityinfrastructure.com/beyond')).text();
+ assert.equal(beyond.split('id="renewable-prizes"').length, 2);
+ const prizes = beyond.split('id="renewable-prizes"')[1].split('<h2')[0];
+ for (const text of ['https://quests.world/', 'https://worldissuetracker.com/', 'Independent reviewers', 'Current pledges do not fund prizes.']) assert.ok(prizes.includes(text), text);
+ assert.doesNotMatch(prizes, /<form|<button|stripe\.com/i);
  assert.match(live, /id="original-prompt"/);
  assert.match(live, /literally all of the free software in the world that you use/);
  const homepage = await (await hit('https://humanityinfrastructure.com/')).text();
