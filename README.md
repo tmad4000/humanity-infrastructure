@@ -65,3 +65,7 @@ The small “Chat with this website” button loads the sidebar on first use. Th
 Run `python3 scripts/build.py` and `node --test tests/*.test.cjs`. The preview needs the Workers AI binding, existing SIGNUPS database and RATE_LIMIT_SALT secret. Open the homepage, ask a question, follow a source, then close with Escape. The build extracts public excerpts from site pages and catalog entries. The model receives the question, up to six recent messages and matching excerpts. Conversation history uses tab-scoped session storage on each origin and can be cleared from the sidebar. The site database stores usage counters, with limits of 20 questions per connection per hour and 120 total per UTC day.
 
 The footer and chat both open `/feedback`. This page loads the World Issue Tracker form for the existing `humanity-infrastructure` board. To smoke-test, ask the chat “Feedback: the project selector is hard to find,” open “Review and send feedback,” and check the draft without sending a test issue.
+
+## Open quests
+
+The homepage at /#open-quests reads https://openweb.global/catalog.json without credentials. It shows open challenges with public progress. The World Quest Guild link remains available if the feed fails. The tracker below still handles issue claims. Update progress in the corresponding public Noos record through OpenWeb. Run python3 scripts/build.py and node --test tests/*.test.cjs before deployment. Check the live feed on the canonical origin because the catalog allows that origin for browser reads.

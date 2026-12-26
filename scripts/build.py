@@ -101,7 +101,7 @@ async function handleRequest(request, env, ctx) {{
   if (path === '/v1' || path.startsWith('/v1/')) {{
     return Response.redirect('https://humanityinfrastructure.com/', 301)
   }}
-  return new Response(MAIN_HTML, {{ headers: {{ 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app; frame-src " + url.origin + "/site-chat/panel; object-src 'none'; base-uri 'self'" }} }})
+  return new Response(MAIN_HTML, {{ headers: {{ 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'public, no-transform', 'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://analytics.ideaflow.app; connect-src 'self' https://api.worldissuetracker.com https://analytics.ideaflow.app https://openweb.global; frame-src " + url.origin + "/site-chat/panel; object-src 'none'; base-uri 'self'" }} }})
 }}
 
 const FEEDBACK_HTML = {json.dumps(Path('site-chat/feedback.html').read_text())}
