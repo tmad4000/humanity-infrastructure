@@ -337,13 +337,13 @@ dialog::backdrop { background: rgba(5, 8, 14, .6); }
 .prose { max-width: 720px; }
 .prose h2 { font-size: 1.35rem; margin: 44px 0 12px; }
 .prose p, .prose li { color: var(--muted); }
-.prose p + p { margin-top: 12px; }
+.prose p + p, .prose ul + p { margin-top: 12px; }
 .prose ul { padding-left: 20px; display: grid; gap: 8px; margin-top: 12px; }
 .prose strong { color: var(--text); font-weight: 600; }
 .prose .lede { font-size: 1.14rem; }
-.page-top { padding: 64px 0 24px; }
+.page-top { padding-block: 64px 24px; }
 .page-top h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.1; }
-.page-body { padding: 0 0 80px; }
+.page-body { padding-bottom: 112px; }
 .cat-fold { margin-top: 10px; }
 
 .say-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
