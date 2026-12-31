@@ -280,6 +280,16 @@ test('generated worker: routes on both hosts, strict policy, placeholders intact
  const prizes = beyond.split('id="renewable-prizes"')[1].split('<h2')[0];
  for (const text of ['https://quests.world/', 'https://worldissuetracker.com/', 'Independent reviewers', 'Current pledges do not fund prizes.']) assert.ok(prizes.includes(text), text);
  assert.doesNotMatch(prizes, /<form|<button|stripe\.com/i);
+ assert.ok(live.includes('href="https://patronage.humanityinfrastructure.com/beyond#alumni-projects"'), 'live links to the alumni section');
+ assert.equal(beyond.split('id="alumni-projects"').length, 2, 'alumni-projects id appears once');
+ assert.match(beyond, /<h2\b[^>]*\bid="alumni-projects"/, 'alumni-projects id is on an h2');
+ const alumni = beyond.split('id="alumni-projects"')[1].split('<h2')[0];
+ for (const text of ['Proposal only', 'Preorders', 'Investment', 'Prediction markets', 'promise no return', 'We collect no expressions of interest', 'Only preorders would count']) assert.ok(alumni.includes(text), 'alumni section: ' + text);
+ assert.doesNotMatch(alumni, /<form|<button|<script|<input|<iframe|onclick=|mailto:/i, 'alumni section: no forms, buttons or scripts');
+ assert.doesNotMatch(alumni, /href="[^"]*(stripe\.com|checkout|interest|pay|donate|pledge)[^"]*"/i, 'alumni section: no payment or interest links');
+ const plan = 'docs/patrons/alumni-projects.md';
+ assert.ok(fs.existsSync(plan));
+ assert.deepEqual([...alumni.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['https://github.com/tmad4000/humanity-infrastructure/blob/main/' + plan]);
  assert.match(live, /id="original-prompt"/);
  assert.match(live, /literally all of the free software in the world that you use/);
  const homepage = await (await hit('https://humanityinfrastructure.com/')).text();
